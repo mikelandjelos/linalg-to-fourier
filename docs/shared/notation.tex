@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------------------
+% shared/notation.tex -- notation shared by the slides and the notes.
+% Keep ALL notation here so both documents stay consistent (tracker T06, F01).
+% ---------------------------------------------------------------------------
+
+% Number sets
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}          % generic field (R or C)
+
+% Imaginary unit: signals-and-systems convention (Oppenheim & Willsky)
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\e}{\mathrm{e}}
+
+% Inner product convention: LINEAR in the first argument,
+% conjugate-linear in the second:  <x, y> = sum_i x_i conj(y_i).
+% This makes the Fourier coefficient a_k = <x, phi_k> match Oppenheim.
+\newcommand{\inner}[2]{\left\langle #1,\, #2 \right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\adj}{^{*}}              % conjugate transpose / adjoint: Q^*
+\newcommand{\T}{^{\mathsf{T}}}       % plain transpose
+
+% Spaces and operators
+\newcommand{\Ltwo}{L^{2}}
+\newcommand{\Lone}{L^{1}}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\id}{I}
+
+% Fourier series
+\newcommand{\wo}{\omega_{0}}         % fundamental frequency 2*pi/T
+\newcommand{\kd}[1]{\delta_{#1}}     % Kronecker delta, e.g. \kd{km}

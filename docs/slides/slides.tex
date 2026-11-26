@@ -1,0 +1,126 @@
+% ---------------------------------------------------------------------------
+% slides/slides.tex -- lecture slides (75-minute run of show, 15-20 slides).
+% Build: from docs/, run `make slides`.
+% ---------------------------------------------------------------------------
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme[progressbar=frametitle, numbering=fraction, sectionpage=progressbar]{metropolis}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\input{../shared/notation}
+
+% Speaker notes: uncomment to produce a notes-on-second-screen PDF.
+% \usepackage{pgfpages}
+% \setbeameroption{show notes on second screen=right}
+
+\title{From Linear Algebra to Fourier Series}
+\subtitle{Orthogonal projection, Fourier coordinates, and the diagonal action of LTI systems}
+\author{Mihajlo Madić}
+\institute{}                         % TODO
+\date{December 2026}                 % TODO: actual lecture date
+
+% Central thread, reused on the opening and summary slides.
+\newcommand{\centralthread}{%
+  \begin{tikzpicture}[
+      node distance=1.2cm,
+      box/.style={draw=mLightBrown, rounded corners, fill=mLightBrown!10,
+                  align=center, minimum height=1.2cm, text width=3.3cm},
+      arr/.style={-{Stealth[length=3mm]}, thick, mDarkTeal}]
+    \node[box] (p) {Orthogonal\\projection};
+    \node[box, right=of p] (f) {Fourier\\coordinates};
+    \node[box, right=of f] (l) {Diagonal action\\of LTI systems};
+    \draw[arr] (p) -- (f);
+    \draw[arr] (f) -- (l);
+  \end{tikzpicture}}
+
+\begin{document}
+
+% ===========================================================================
+% Opening
+% ===========================================================================
+\maketitle
+
+\begin{frame}{Agenda}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \tableofcontents[sections={1-5}]
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \tableofcontents[sections={6-10}]
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+% Body -- one \section per row of the "Lecture plan" sheet.
+% Minutes are the planned budget (total 75; 60-min cuts noted).
+% ===========================================================================
+\section{Motivation}                          %  5 min | Core
+% TODO: signal as a vector; multitone plot; "what do (3,2,1) mean?"
+
+\section{Vector Spaces \& Geometry}           %  8 min | Core
+% TODO: basis, coordinates, inner product, orthogonality
+
+\section{Projection \& Least Squares}         % 10 min | Core
+% TODO: Q*Q = I, c = Q*x, P = QQ*
+
+\section{From Vectors to Functions}           %  7 min | Core
+% TODO: L^2([0,T]), normalized inner product
+
+\section{Deriving the Fourier Series}         % 10 min | Core
+% TODO: harmonics, delta_km, analysis and synthesis
+
+\section{Approximation \& Convergence}        % 10 min | Core
+% TODO: square wave, partial sums, Gibbs, Parseval
+
+\section{Discrete-Time Fourier Series \& DFT}  %  7 min | High (cut to 3 for 60 min)
+% TODO: N-periodic vectors, unitary Fourier matrix (N = 4)
+
+\section{Eigenfunctions \& LTI Systems}       % 10 min | Core
+% TODO: convolution, H(jw), b_k = H_k a_k
+
+\section{Fourier vs.\ EVD vs.\ SVD}           %  3 min | Optional
+% TODO: fixed harmonics vs adapted modes
+
+\section{Summary}                             %  5 min | Core
+
+% ===========================================================================
+% Closing
+% ===========================================================================
+\begin{frame}{Summary}
+  \begin{center}
+    \centralthread
+  \end{center}
+  \vspace{0.5em}
+  \begin{itemize}
+    \item \textbf{Geometry.} An inner product turns a vector space into a space
+          with lengths, angles and orthogonal projections.
+    \item \textbf{Coordinates.} In an orthonormal basis, every coordinate is an
+          independent inner product: $c_k = \inner{x}{u_k}$.
+    \item \textbf{Fourier series.} Periodic signals are vectors in $\Ltwo$;
+          the harmonics $\e^{\jj k\wo t}$ form an orthonormal basis, and
+          $a_k$ is a projection.
+    \item \textbf{LTI systems.} Complex exponentials are eigenfunctions, so in
+          Fourier coordinates an LTI system is diagonal: $b_k = H_k\, a_k$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Question for you}
+  % Teaching move from the lecture plan: let the audience close the loop.
+  \centering\Large
+  Why do Fourier coordinates make LTI systems simple?
+\end{frame}
+
+\begin{frame}[standout]
+  Thank you!\\[1em]
+  Questions?
+\end{frame}
+
+\end{document}
