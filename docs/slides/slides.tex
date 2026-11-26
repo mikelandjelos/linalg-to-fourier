@@ -12,6 +12,8 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 \input{../shared/notation}
 
@@ -63,7 +65,137 @@
 % Minutes are the planned budget (total 75; 60-min cuts noted).
 % ===========================================================================
 \section{Motivation}                          %  5 min | Core
-% TODO: signal as a vector; multitone plot; "what do (3,2,1) mean?"
+
+% Running example used throughout the lecture.
+\newcommand{\multitone}[1]{3*cos(deg(2*pi*#1)) + 2*cos(deg(4*pi*#1)) + cos(deg(6*pi*#1))}
+
+% --- 1. Hook: a picture, no formula ----------------------------------------
+\begin{frame}{What is this signal?}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.85\textwidth, height=4.8cm,
+        axis lines=middle, xlabel={$t$}, ylabel={$x(t)$},
+        ylabel style={at={(ticklabel* cs:1.02)}, anchor=south},
+        xtick={0,1,2}, xticklabels={$0$,$T$,$2T$}, ytick=\empty,
+        domain=0:2, samples=300, ymin=-4.5, ymax=6.8, xmax=2.15]
+      \addplot[very thick, mDarkTeal] {\multitone{x}};
+    \end{axis}
+  \end{tikzpicture}
+
+  \pause\vspace{0.6em}
+  The whole signal is pinned down by three numbers:\quad \alert{\Large$(3,\,2,\,1)$}
+
+  \pause\vspace{0.6em}
+  \textbf{What do these three numbers mean?}
+
+  \note{Let the audience guess. Do not show the formula yet.}
+\end{frame}
+
+% --- 2. Same coordinates, different vectors --------------------------------
+\begin{frame}{Same coordinates, three different vectors}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{An arrow}\\[-0.2em]
+      {\small basis $(e_1, e_2, e_3)$ of $\R^3$}\\[0.4em]
+      \begin{tikzpicture}[scale=0.62,
+          x={(-0.55cm,-0.45cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+        \draw[-{Stealth}] (0,0,0) -- (3.8,0,0) node[below left] {$e_1$};
+        \draw[-{Stealth}] (0,0,0) -- (0,2.8,0) node[right] {$e_2$};
+        \draw[-{Stealth}] (0,0,0) -- (0,0,1.9) node[above] {$e_3$};
+        \draw[dashed, gray] (3,0,0) -- (3,2,0) -- (0,2,0);
+        \draw[dashed, gray] (3,2,0) -- (3,2,1);
+        \draw[-{Stealth}, very thick, mDarkTeal] (0,0,0) -- (3,2,1);
+      \end{tikzpicture}\\[0.3em]
+      $3e_1 + 2e_2 + 1e_3$
+    \end{column}
+    \pause
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{A polynomial}\\[-0.2em]
+      {\small basis $(1, t, t^2)$}\\[0.4em]
+      \begin{tikzpicture}
+        \begin{axis}[width=4.4cm, height=3.4cm, axis lines=middle,
+            ticks=none, domain=-2.2:1, samples=60, ymin=-0.5, ymax=6.5]
+          \addplot[very thick, mDarkTeal] {3 + 2*x + x^2};
+        \end{axis}
+      \end{tikzpicture}\\[0.3em]
+      $3 + 2t + 1t^2$
+    \end{column}
+    \pause
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{A signal}\\[-0.2em]
+      {\small basis $(\cos k\wo t)_{k=1}^{3}$}\\[0.4em]
+      \begin{tikzpicture}
+        \begin{axis}[width=4.4cm, height=3.4cm, axis lines=middle,
+            ticks=none, domain=0:1, samples=150, ymin=-4.5, ymax=6.5]
+          \addplot[very thick, mDarkTeal] {\multitone{x}};
+        \end{axis}
+      \end{tikzpicture}\\[0.3em]
+      {\footnotesize$3\cos\wo t + 2\cos 2\wo t + 1\cos 3\wo t$}
+    \end{column}
+  \end{columns}
+
+  \pause\vspace{0.8em}
+  \begin{alertblock}{}
+    A vector is \emph{not} its coordinates: coordinates only mean something
+    relative to an \textbf{ordered basis}. And a function can be a vector.
+  \end{alertblock}
+\end{frame}
+
+% --- 3. Two questions ------------------------------------------------------
+\begin{frame}{Two questions}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}
+        \item \textbf{How do we get the numbers back?}\\
+          In practice we are given the plot, not the formula.\\
+          {\small\color{gray}$\to$ inner products and projection}
+          \pause\vspace{0.8em}
+        \item \textbf{Why this basis?}\\
+          An equalizer scales each band independently:
+          \[
+            (3,\,2,\,1) \;\xrightarrow{\ \text{filter}\ }\; (3,\,1,\,0.2)
+          \]
+          {\small\color{gray}$\to$ LTI systems act diagonally: $b_k = H_k\,a_k$}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \only<2->{%
+      \begin{tikzpicture}
+        \begin{axis}[width=\textwidth, height=5cm,
+            ybar, bar width=9pt, ymin=0, ymax=3.6,
+            symbolic x coords={1,2,3}, xtick=data,
+            xlabel={harmonic $k$}, ylabel={coefficient},
+            legend style={at={(0.5,1.03)}, anchor=south,
+                          font=\small, draw=none},
+            legend columns=2,
+            /tikz/every even column/.append style={column sep=0.8em},
+            enlarge x limits=0.25]
+          \addplot[fill=mDarkTeal, draw=none] coordinates {(1,3) (2,2) (3,1)};
+          \addplot[fill=mLightBrown, draw=none] coordinates {(1,3) (2,1) (3,0.2)};
+          \legend{input $a_k$, output $b_k$}
+        \end{axis}
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+
+  \note{Filter used: $H_1 = 1$, $H_2 = 0.5$, $H_3 = 0.2$ (real, zero phase).}
+\end{frame}
+
+% --- 4. Thesis -------------------------------------------------------------
+\begin{frame}{The thesis of this lecture}
+  \begin{center}
+    \large
+    \emph{Fourier series is a choice of coordinates in which periodic signals
+    are easy to read and LTI systems become diagonal.}
+  \end{center}
+  \vspace{1em}
+  \begin{center}
+    \centralthread
+  \end{center}
+\end{frame}
 
 \section{Vector Spaces \& Geometry}           %  8 min | Core
 % TODO: basis, coordinates, inner product, orthogonality

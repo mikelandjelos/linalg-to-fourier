@@ -92,7 +92,179 @@
 % Body -- sections will mirror the slide sections.
 % ===========================================================================
 
-% (content to be defined)
+% ===========================================================================
+\section{Motivation}
+\label{sec:motivation}
+% ===========================================================================
+
+\subsection{A signal described by three numbers}
+
+Consider the $T$-periodic signal in \cref{fig:multitone}. Viewed as a curve
+it looks irregular, yet it is completely determined by three numbers. With
+$\wo = 2\pi/T$,
+\begin{equation}
+  x(t) = 3\cos(\wo t) + 2\cos(2\wo t) + 1\cos(3\wo t).
+  \label{eq:multitone}
+\end{equation}
+Once we agree on the three ``building blocks'' $\cos(k\wo t)$, $k = 1,2,3$,
+the signal is encoded by the list $(3,2,1)$. This signal is the
+\emph{running example} of these notes: we will recover its coefficients by
+projection and pass it through a filter.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.8\textwidth, height=5cm,
+        axis lines=middle, xlabel={$t$}, ylabel={$x(t)$},
+        xtick={0,1,2}, xticklabels={$0$,$T$,$2T$},
+        domain=0:2, samples=300, ymin=-4.5, ymax=6.8, xmax=2.15]
+      \addplot[thick, blue!60!black]
+        {3*cos(deg(2*pi*x)) + 2*cos(deg(4*pi*x)) + cos(deg(6*pi*x))};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The multitone signal \eqref{eq:multitone} over two periods.}
+  \label{fig:multitone}
+\end{figure}
+
+\subsection{Coordinates are relative to a basis}
+
+The list $(3,2,1)$ on its own means nothing. Read against three different
+ordered bases, it describes three entirely different objects:
+\begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Vector space & Ordered basis & Vector with coordinates $(3,2,1)$ \\
+    \midrule
+    $\R^3$ & $(e_1, e_2, e_3)$ & $3e_1 + 2e_2 + e_3$ \\
+    polynomials of degree $\le 2$ & $(1, t, t^2)$ & $3 + 2t + t^2$ \\
+    $T$-periodic signals & $(\cos\wo t, \cos 2\wo t, \cos 3\wo t)$ & $x(t)$ in \eqref{eq:multitone} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{definition}[Coordinates]
+  \label{def:coordinates}
+  Let $V$ be a vector space over $\F$ and $\mathcal{B} = (b_1, \dots, b_n)$
+  an ordered basis of $V$. Every $v \in V$ can be written uniquely as
+  $v = \sum_{i=1}^{n} c_i b_i$; the vector
+  $[v]_{\mathcal{B}} \coloneqq (c_1, \dots, c_n) \in \F^n$ is the
+  \emph{coordinate vector} of $v$ with respect to $\mathcal{B}$.
+\end{definition}
+
+\begin{remark}
+  Two lessons follow. First, a vector and its coordinates are different
+  things: changing the basis changes the coordinates but not the vector
+  (\cref{ex:poly-basis}). Second, functions qualify as vectors: adding signals
+  and scaling them pointwise satisfies the vector-space axioms. For the third
+  row of the table to be a genuine coordinate representation, the three
+  cosines must be linearly independent; this will follow for free from their
+  orthogonality.
+\end{remark}
+
+\subsection{Two questions}
+
+The example raises two questions that structure the rest of these notes.
+
+\paragraph{How do we recover the coordinates?}
+In practice one is handed the \emph{signal}---a recording, a plot, samples---not
+the formula \eqref{eq:multitone}. Extracting $(3,2,1)$ from $x(t)$ is the
+\emph{analysis} problem; rebuilding $x(t)$ from the coefficients is
+\emph{synthesis}. For a general basis analysis requires solving a linear
+system. For an \emph{orthonormal} basis each coordinate is a single inner
+product, $c_k = \inner{x}{u_k}$, which is the geometric content of projection.
+
+\paragraph{Why this particular basis?}
+Many bases exist; harmonics are special because of how they interact with
+linear time-invariant (LTI) systems. A sinusoid passing through a stable LTI
+system emerges as a sinusoid of the \emph{same} frequency, only scaled (and,
+in general, phase-shifted). Hence an LTI system acts on the coefficients one
+at a time, with no mixing between harmonics.
+
+\begin{example}[An equalizer acting on the running example]
+  \label{ex:equalizer}
+  Suppose an LTI system has a real, zero-phase frequency response with
+  \[
+    H_1 = 1, \qquad H_2 = 0.5, \qquad H_3 = 0.2,
+  \]
+  where $H_k$ is the gain at frequency $k\wo$. Feeding it
+  \eqref{eq:multitone} yields
+  \[
+    y(t) = 3\cos(\wo t) + 1\cos(2\wo t) + 0.2\cos(3\wo t),
+  \]
+  so the coordinates transform as $b_k = H_k\, a_k$:
+  \[
+    \begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix}
+    =
+    \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 0.2 \end{pmatrix}
+    \begin{pmatrix} 3 \\ 2 \\ 1 \end{pmatrix}
+    =
+    \begin{pmatrix} 3 \\ 1 \\ 0.2 \end{pmatrix}.
+  \]
+  In harmonic coordinates the system is a \emph{diagonal matrix}; each slider
+  of an audio equalizer is one diagonal entry.
+\end{example}
+
+\subsection{Thesis}
+
+\begin{center}
+  \emph{Fourier series is a choice of coordinates in which periodic signals
+  are easy to read and LTI systems become diagonal.}
+\end{center}
+
+The notes develop this in three steps: orthogonal projection (how to compute
+coordinates), Fourier coordinates (projection onto harmonics in a function
+space), and the diagonal action of LTI systems (why these coordinates are the
+right ones).
+
+\subsection{Exercises}
+
+\begin{exercise}[Same vector, different coordinates]
+  \label{ex:poly-basis}
+  Find the coordinates of $p(t) = 3 + 2t + t^2$ with respect to the ordered
+  basis $\mathcal{B}' = (1,\; 1+t,\; 1+t+t^2)$.
+\end{exercise}
+
+\begin{solution}
+  Write $p = c_1 \cdot 1 + c_2(1+t) + c_3(1+t+t^2)$ and compare coefficients:
+  $t^2$: $c_3 = 1$; \ $t$: $c_2 + c_3 = 2$, so $c_2 = 1$; \ constant:
+  $c_1 + c_2 + c_3 = 3$, so $c_1 = 1$. Hence $[p]_{\mathcal{B}'} = (1,1,1)$,
+  while $[p]_{(1,t,t^2)} = (3,2,1)$: the same vector, different coordinates.
+\end{solution}
+
+\begin{exercise}[Complex exponential coordinates]
+  Using Euler's formula $\cos\theta = \tfrac12(\e^{\jj\theta} + \e^{-\jj\theta})$,
+  write \eqref{eq:multitone} as $x(t) = \sum_{k} a_k \e^{\jj k \wo t}$ and
+  list the nonzero $a_k$.
+\end{exercise}
+
+\begin{solution}
+  $a_{\pm1} = \tfrac32$, $a_{\pm2} = 1$, $a_{\pm3} = \tfrac12$, all other
+  $a_k = 0$. The signal is unchanged; in the exponential basis it has six
+  coordinates, satisfying $a_{-k} = \conj{a_k}$ because $x$ is real.
+\end{solution}
+
+\begin{exercise}[A first look at diagonalization]
+  Let $D = \frac{\mathrm{d}}{\mathrm{d}t}$ act on
+  $W = \spn\{\cos \wo t, \sin \wo t\}$.
+  \begin{enumerate}
+    \item Find the matrix of $D$ in the basis $(\cos\wo t, \sin\wo t)$.
+          Is it diagonal?
+    \item Find the matrix of $D$ in the basis
+          $(\e^{\jj\wo t}, \e^{-\jj\wo t})$ of the complexified space.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item $D\cos\wo t = -\wo \sin\wo t$ and $D\sin\wo t = \wo\cos\wo t$, so
+          $[D] = \begin{psmallmatrix} 0 & \wo \\ -\wo & 0 \end{psmallmatrix}$,
+          which is not diagonal: $D$ mixes cosine and sine.
+    \item $D\e^{\pm\jj\wo t} = \pm\jj\wo\,\e^{\pm\jj\wo t}$, so
+          $[D] = \diag(\jj\wo, -\jj\wo)$. Complex exponentials are
+          eigenfunctions of differentiation, a first instance of the
+          diagonalization that holds for all LTI systems.
+  \end{enumerate}
+\end{solution}
 
 % ===========================================================================
 % Back matter
