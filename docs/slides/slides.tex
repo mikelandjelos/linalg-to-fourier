@@ -258,6 +258,30 @@
         Throughout the lecture $\F = \R$ or $\C$.}
 \end{frame}
 
+\begin{frame}{Examples of vector spaces}
+  \begin{example}[Matrices $\C^{m \times n}$, over $\F = \C$]
+    $(A + B)_{ij} \coloneqq a_{ij} + b_{ij}$, \quad
+    $(\lambda \cdot A)_{ij} \coloneqq \lambda\, a_{ij}$.
+    \hfill{\small\color{gray}rules hold \emph{entry by entry}}
+  \end{example}
+  \pause
+  \begin{example}[Functions $\Fun(I) = \{f\colon I \to \R\}$, over $\F = \R$]
+    $(f + g)(x) \coloneqq f(x) + g(x)$, \quad
+    $(\lambda \cdot f)(x) \coloneqq \lambda\, f(x)$.
+    \hfill{\small\color{gray}rules hold \emph{point by point}}
+  \end{example}
+  \pause
+  \begin{example}[Polynomials $\Poly(\R) = \{p\colon \R \to \R \mid p(x) = \textstyle\sum_{k=0}^{n} a_k x^k\}$]
+    Same operations as in $\Fun(\R)$.
+    \hfill{\small\color{gray}closed under $+$ and $\cdot$; rules inherited}
+  \end{example}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 2}
+
+  \note{Prove on the board: one rule for matrices, one for functions, and
+        closure for polynomials. Matrices with $n = 1$ give $\C^m$; signals
+        live in spaces like $\Fun(I)$.}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 

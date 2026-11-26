@@ -55,7 +55,7 @@
 % ---- Colour coding: definitions green, examples blue ------------------------
 \colorlet{defcolor}{green!45!black}
 \colorlet{excolor}{blue!55!black}
-\tcbset{thmbox/.style={enhanced, breakable, boxrule=0.6pt, arc=2pt,
+\tcbset{thmbox/.style={enhanced, breakable, parbox=false, boxrule=0.6pt, arc=2pt,
   left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=10pt, after skip=10pt}}
 \tcolorboxenvironment{definition}{thmbox, colback=defcolor!5, colframe=defcolor}
 \tcolorboxenvironment{example}{thmbox, colback=excolor!5, colframe=excolor}
@@ -408,6 +408,185 @@ coordinates. A vector is any element of a set where the eight rules hold.
 This is precisely what will allow polynomials and signals to be treated as
 vectors. Lengths and angles are \emph{additional} structure, supplied later by
 an inner product.
+
+\subsection{Examples}
+
+The following three examples follow \citet[Part~2]{tbsom_ala}. In each case
+we must specify the set, the field, and the two operations, and then check
+\eqref{ax:add-assoc}--\eqref{ax:dist-scal}. The pattern is always the same:
+the operations are defined \emph{componentwise}, and each rule reduces to the
+corresponding rule of arithmetic in the field.
+
+\begin{example}[Matrices]
+  \label{ex:matrices}
+  Let $m, n \geq 1$ and let $V = \C^{m \times n}$ be the set of complex
+  $m \times n$ matrices $A = (a_{ij})$, with $\F = \C$. Define addition and
+  scalar multiplication entrywise:
+  \[
+    (A + B)_{ij} \coloneqq a_{ij} + b_{ij},
+    \qquad
+    (\lambda \cdot A)_{ij} \coloneqq \lambda\, a_{ij}
+    \qquad (1 \le i \le m,\ 1 \le j \le n).
+  \]
+  \emph{Claim:} $\C^{m \times n}$ is a $\C$-vector space.
+
+  \begin{proof}
+    Both operations produce again an $m \times n$ matrix with complex
+    entries, so they are maps $V \times V \to V$ and $\C \times V \to V$;
+    and $V \neq \emptyset$. Two matrices are equal if and only if all their
+    entries are equal, so it suffices to compare the $(i,j)$ entries of both
+    sides of every rule. Let $A, B, C \in V$ and $\lambda, \mu \in \C$.
+    \begin{description}[font=\normalfont, leftmargin=3.2em, labelwidth=2.6em]
+      \item[\eqref{ax:add-assoc}]
+        $\bigl(A + (B + C)\bigr)_{ij} = a_{ij} + (b_{ij} + c_{ij})
+        = (a_{ij} + b_{ij}) + c_{ij} = \bigl((A + B) + C\bigr)_{ij}$,
+        by associativity of $+$ in $\C$.
+      \item[\eqref{ax:zero}]
+        The zero matrix $\zv = (0)$ has all entries $0$, and
+        $(A + \zv)_{ij} = a_{ij} + 0 = a_{ij}$.
+      \item[\eqref{ax:neg}]
+        For $A$ take $-A \coloneqq (-a_{ij})$; then
+        $\bigl(A + (-A)\bigr)_{ij} = a_{ij} - a_{ij} = 0 = \zv_{ij}$.
+      \item[\eqref{ax:add-comm}]
+        $(A + B)_{ij} = a_{ij} + b_{ij} = b_{ij} + a_{ij} = (B + A)_{ij}$,
+        by commutativity in $\C$.
+      \item[\eqref{ax:smul-assoc}]
+        $\bigl(\lambda \cdot (\mu \cdot A)\bigr)_{ij} = \lambda(\mu a_{ij})
+        = (\lambda\mu) a_{ij} = \bigl((\lambda\mu) \cdot A\bigr)_{ij}$,
+        by associativity of multiplication in $\C$.
+      \item[\eqref{ax:one}]
+        $(1 \cdot A)_{ij} = 1 \cdot a_{ij} = a_{ij}$.
+      \item[\eqref{ax:dist-vec}]
+        $\bigl(\lambda \cdot (A + B)\bigr)_{ij} = \lambda(a_{ij} + b_{ij})
+        = \lambda a_{ij} + \lambda b_{ij}
+        = (\lambda \cdot A + \lambda \cdot B)_{ij}$,
+        by distributivity in $\C$.
+      \item[\eqref{ax:dist-scal}]
+        $\bigl((\lambda + \mu) \cdot A\bigr)_{ij} = (\lambda + \mu) a_{ij}
+        = \lambda a_{ij} + \mu a_{ij}
+        = (\lambda \cdot A + \mu \cdot A)_{ij}$,
+        by distributivity in $\C$.
+      \qedhere
+    \end{description}
+  \end{proof}
+\end{example}
+
+\begin{remark}
+  Nothing in the proof used a property of $\C$ beyond the field axioms, so
+  $\F^{m \times n}$ is an $\F$-vector space for every field $\F$. The case
+  $n = 1$ gives the column vectors $\F^m$; in particular $\R^3$ from the
+  motivation is a special case.
+\end{remark}
+
+\begin{example}[Functions]
+  \label{ex:functions}
+  Let $I \subseteq \R$ be an interval and
+  $V = \Fun(I) \coloneqq \{ f \mid f\colon I \to \R \}$ the set of all
+  real-valued functions on $I$, with $\F = \R$. Define the operations
+  \emph{pointwise}: for $f, g \in \Fun(I)$, $\lambda \in \R$,
+  \[
+    (f + g)(x) \coloneqq f(x) + g(x),
+    \qquad
+    (\lambda \cdot f)(x) \coloneqq \lambda\, f(x)
+    \qquad (x \in I).
+  \]
+  \emph{Claim:} $\Fun(I)$ is an $\R$-vector space.
+
+  \begin{proof}
+    The right-hand sides are real numbers for every $x \in I$, so $f + g$
+    and $\lambda \cdot f$ are again functions $I \to \R$, and
+    $V \neq \emptyset$. Two functions on $I$ are equal if and only if they
+    take the same value at every $x \in I$, so it suffices to compare both
+    sides of every rule at a fixed but arbitrary $x \in I$. Let
+    $f, g, h \in V$ and $\lambda, \mu \in \R$.
+    \begin{description}[font=\normalfont, leftmargin=3.2em, labelwidth=2.6em]
+      \item[\eqref{ax:add-assoc}]
+        $\bigl(f + (g + h)\bigr)(x) = f(x) + \bigl(g(x) + h(x)\bigr)
+        = \bigl(f(x) + g(x)\bigr) + h(x) = \bigl((f + g) + h\bigr)(x)$.
+      \item[\eqref{ax:zero}]
+        The zero function $\zv(x) \coloneqq 0$ for all $x \in I$ satisfies
+        $(f + \zv)(x) = f(x) + 0 = f(x)$.
+      \item[\eqref{ax:neg}]
+        For $f$ take $(-f)(x) \coloneqq -f(x)$; then
+        $\bigl(f + (-f)\bigr)(x) = f(x) - f(x) = 0 = \zv(x)$.
+      \item[\eqref{ax:add-comm}]
+        $(f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x)$.
+      \item[\eqref{ax:smul-assoc}]
+        $\bigl(\lambda \cdot (\mu \cdot f)\bigr)(x) = \lambda\bigl(\mu f(x)\bigr)
+        = (\lambda\mu) f(x) = \bigl((\lambda\mu) \cdot f\bigr)(x)$.
+      \item[\eqref{ax:one}]
+        $(1 \cdot f)(x) = 1 \cdot f(x) = f(x)$.
+      \item[\eqref{ax:dist-vec}]
+        $\bigl(\lambda \cdot (f + g)\bigr)(x) = \lambda\bigl(f(x) + g(x)\bigr)
+        = \lambda f(x) + \lambda g(x) = (\lambda \cdot f + \lambda \cdot g)(x)$.
+      \item[\eqref{ax:dist-scal}]
+        $\bigl((\lambda + \mu) \cdot f\bigr)(x) = (\lambda + \mu) f(x)
+        = \lambda f(x) + \mu f(x) = (\lambda \cdot f + \mu \cdot f)(x)$.
+    \end{description}
+    In each line the middle equality is the corresponding rule of
+    arithmetic in $\R$, applied to the numbers $f(x), g(x), h(x)$.
+  \end{proof}
+\end{example}
+
+\begin{remark}
+  The vectors here are \emph{whole functions}, not their values: $f + g$ is
+  a new function, and $\zv$ is the function that is identically zero. The
+  same proof works for complex-valued functions $f\colon I \to \C$ over
+  $\F = \C$, which is the setting of periodic signals and complex
+  exponentials later on.
+\end{remark}
+
+\begin{example}[Polynomials]
+  \label{ex:polynomials}
+  Let $V = \Poly(\R)$ be the set of polynomial functions
+  \[
+    p\colon \R \to \R, \qquad p(x) = a_0 + a_1 x + \dots + a_n x^n
+    \qquad (n \in \N_0,\ a_0, \dots, a_n \in \R),
+  \]
+  with $\F = \R$ and the same pointwise operations as in
+  \cref{ex:functions} (with $I = \R$).
+  \emph{Claim:} $\Poly(\R)$ is an $\R$-vector space.
+
+  \begin{proof}
+    Note that $\Poly(\R) \subseteq \Fun(\R)$. We do not need to check all
+    eight rules again; it suffices to show that the operations do not lead
+    out of $\Poly(\R)$, and that the zero vector and the inverses lie in it.
+
+    \emph{Closure under $+$.} Let $p(x) = \sum_{k=0}^{n} a_k x^k$ and
+    $q(x) = \sum_{k=0}^{m} b_k x^k$. Padding with zero coefficients
+    ($a_k \coloneqq 0$ for $k > n$, $b_k \coloneqq 0$ for $k > m$) and
+    setting $N = \max(n, m)$,
+    \[
+      (p + q)(x) = \sum_{k=0}^{N} a_k x^k + \sum_{k=0}^{N} b_k x^k
+      = \sum_{k=0}^{N} (a_k + b_k)\, x^k,
+    \]
+    which is again a polynomial function.
+
+    \emph{Closure under $\cdot$.} For $\lambda \in \R$,
+    $(\lambda \cdot p)(x) = \lambda \sum_{k=0}^{n} a_k x^k
+    = \sum_{k=0}^{n} (\lambda a_k)\, x^k \in \Poly(\R)$.
+
+    \emph{Zero and inverses.} The zero function is the polynomial with
+    $n = 0$, $a_0 = 0$. For $p \in \Poly(\R)$, the function $-p$ from
+    \cref{ex:functions} is $(-p)(x) = \sum_{k=0}^{n} (-a_k)\, x^k$, again a
+    polynomial.
+
+    \emph{The rules.} Rules \eqref{ax:add-assoc}, \eqref{ax:add-comm} and
+    \eqref{ax:smul-assoc}--\eqref{ax:dist-scal} are equations that hold for
+    \emph{all} functions in $\Fun(\R)$ by \cref{ex:functions}, hence in
+    particular for polynomial functions. Rules \eqref{ax:zero} and
+    \eqref{ax:neg} require certain elements to \emph{exist in $V$}; we have
+    just shown that $\zv$ and $-p$ are polynomials.
+  \end{proof}
+\end{example}
+
+\begin{remark}
+  The argument in \cref{ex:polynomials} is an instance of a general
+  shortcut: a non-empty subset of a vector space that is closed under both
+  operations is itself a vector space (a \emph{subspace}). We will use this
+  idea repeatedly, for instance for spaces of periodic or square-integrable
+  functions inside $\Fun(\R)$.
+\end{remark}
 
 % ===========================================================================
 % Back matter
