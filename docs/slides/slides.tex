@@ -221,13 +221,12 @@
 \begin{frame}{Vector spaces}
   \begin{definition}[Vector space]
     Let $\F$ be a field and $V \neq \emptyset$ a set with two operations
-    \[
-      +\colon V \times V \to V \quad\text{(vector addition)}, \qquad
-      \cdot\colon \F \times V \to V \quad\text{(scalar multiplication)}.
-    \]
+    \par\smallskip
+    \centerline{$+\colon V \times V \to V$ (vector addition), \qquad
+      $\cdot\colon \F \times V \to V$ (scalar multiplication).}
+    \smallskip
     $V$ is an \textbf{$\F$-vector space} if for all $u, v, w \in V$ and
     $\lambda, \mu \in \F$:
-    \vspace{0.3em}
     \begin{columns}[T]
       \begin{column}{0.48\textwidth}
         \textit{$(V, +)$ is an abelian group}
@@ -239,21 +238,23 @@
         \end{description}
       \end{column}
       \begin{column}{0.48\textwidth}
-        \textit{scalar multiplication is compatible}
+        \textit{compatibility with $\F$}
         \begin{description}[(V8)]
           \item[(V5)] $\lambda \cdot (\mu \cdot v) = (\lambda\mu) \cdot v$
           \item[(V6)] $1 \cdot v = v$
+        \end{description}
+        \textit{distributive laws}
+        \begin{description}[(V8)]
           \item[(V7)] $\lambda \cdot (v + w) = \lambda \cdot v + \lambda \cdot w$
           \item[(V8)] $(\lambda + \mu) \cdot v = \lambda \cdot v + \mu \cdot v$
         \end{description}
       \end{column}
     \end{columns}
-    \vspace{0.3em}
-    Elements of $V$ are called \emph{vectors}, elements of $\F$ \emph{scalars}.
   \end{definition}
   \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 1}
 
-  \note{Stress: two different "+" in (V8), two different products in (V5).
+  \note{Elements of $V$ are called vectors, elements of $\F$ scalars.
+        Stress: two different "+" in (V8), two different products in (V5).
         Throughout the lecture $\F = \R$ or $\C$.}
 \end{frame}
 

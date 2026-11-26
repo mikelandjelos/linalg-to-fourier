@@ -323,17 +323,21 @@ need $\C$ as soon as complex exponentials enter.
     \item\label{ax:add-comm} $v + w = w + v$
           \hfill (commutativity)
   \end{enumerate}
-  \noindent\textbf{(b)} Scalar multiplication: for all $v, w \in V$ and
-  $\lambda, \mu \in \F$,
+  \noindent\textbf{(b)} Compatibility of scalar multiplication with $\F$:
+  for all $v \in V$ and $\lambda, \mu \in \F$,
   \begin{enumerate}[label=(V\arabic*), ref=V\arabic*, leftmargin=3.2em, resume]
     \item\label{ax:smul-assoc} $\lambda \cdot (\mu \cdot v) = (\lambda\mu) \cdot v$
-          \hfill (compatibility)
+          \hfill (compatibility with multiplication in $\F$)
     \item\label{ax:one} $1 \cdot v = v$
           \hfill (unit)
+  \end{enumerate}
+  \noindent\textbf{(c)} Distributive laws: for all $v, w \in V$ and
+  $\lambda, \mu \in \F$,
+  \begin{enumerate}[label=(V\arabic*), ref=V\arabic*, leftmargin=3.2em, resume]
     \item\label{ax:dist-vec} $\lambda \cdot (v + w) = \lambda \cdot v + \lambda \cdot w$
-          \hfill (distributivity over $V$)
+          \hfill ($\cdot$ distributes over $+$ in $V$)
     \item\label{ax:dist-scal} $(\lambda + \mu) \cdot v = \lambda \cdot v + \mu \cdot v$
-          \hfill (distributivity over $\F$)
+          \hfill ($\cdot$ distributes over $+$ in $\F$)
   \end{enumerate}
   The elements of $V$ are called \emph{vectors}, the elements of $\F$
   \emph{scalars}, and $\zv$ the \emph{zero vector}.
@@ -367,10 +371,10 @@ The first block involves only vector addition and says that $(V, +)$ is an
   \item \eqref{ax:add-comm} says the order of summands does not matter.
 \end{itemize}
 
-\paragraph{Rules \eqref{ax:smul-assoc}--\eqref{ax:dist-scal}: scalars act compatibly.}
-The second block ties the scalar multiplication to the arithmetic of $\F$ and
-to the vector addition. Here the notation is deliberately \emph{overloaded},
-and it pays to read every symbol carefully:
+\paragraph{Rules \eqref{ax:smul-assoc}--\eqref{ax:one}: compatibility with $\F$.}
+The second block ties scalar multiplication to the \emph{multiplicative}
+structure of $\F$. From here on the notation is deliberately
+\emph{overloaded}, and it pays to read every symbol carefully:
 \begin{itemize}
   \item In \eqref{ax:smul-assoc}, the left side scales twice in $V$, while
         $\lambda\mu$ on the right is the product \emph{in the field}. Scaling
@@ -383,6 +387,14 @@ and it pays to read every symbol carefully:
         on any abelian group, but violates \eqref{ax:one} as soon as
         $V \neq \{\zv\}$. Rule \eqref{ax:one} forces scalar multiplication to
         genuinely act.
+\end{itemize}
+
+\paragraph{Rules \eqref{ax:dist-vec}--\eqref{ax:dist-scal}: distributive laws.}
+The third block ties scalar multiplication to the two \emph{additions}. In
+both rules it is the scalar multiplication that distributes; the rules differ
+in \emph{which} addition it distributes over. (There is no ``reverse'' law
+with $+$ distributing over $\cdot$: a scalar and a vector cannot be added.)
+\begin{itemize}
   \item In \eqref{ax:dist-vec}, both $+$ signs are vector addition: scaling
         distributes over sums of vectors.
   \item In \eqref{ax:dist-scal}, the $+$ on the left is addition \emph{in
