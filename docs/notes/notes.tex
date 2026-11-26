@@ -27,6 +27,8 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
 
 % ---- References -----------------------------------------------------------
 \usepackage[numbers,sort&compress]{natbib}
@@ -49,6 +51,14 @@
 \declaretheorem[style=definition, sibling=theorem]{exercise}
 \declaretheorem[style=remark, sibling=theorem]{remark}
 \declaretheorem[style=remark, numbered=no, name=Solution]{solution}
+
+% ---- Colour coding: definitions green, examples blue ------------------------
+\colorlet{defcolor}{green!45!black}
+\colorlet{excolor}{blue!55!black}
+\tcbset{thmbox/.style={enhanced, breakable, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=10pt, after skip=10pt}}
+\tcolorboxenvironment{definition}{thmbox, colback=defcolor!5, colframe=defcolor}
+\tcolorboxenvironment{example}{thmbox, colback=excolor!5, colframe=excolor}
 
 % ---- Equation numbering ---------------------------------------------------
 \numberwithin{equation}{section}
@@ -265,6 +275,127 @@ right ones).
           diagonalization that holds for all LTI systems.
   \end{enumerate}
 \end{solution}
+
+% ===========================================================================
+\section{Vector Spaces and Geometry}
+\label{sec:vector-spaces}
+% ===========================================================================
+
+The motivation showed one list of numbers describing an arrow, a polynomial
+and a signal. What these objects have in common is not what they \emph{are}
+but what we can \emph{do} with them: add two of them, and scale one by a
+number, with the usual rules of arithmetic holding. The abstract definition of
+a vector space captures exactly this and nothing more. We follow the
+presentation of \citet[Part~1]{tbsom_ala}.
+
+\subsection{Abstract vector spaces}
+
+The scalars come from a \emph{field} $\F$: a set with an addition and a
+multiplication obeying the familiar rules of arithmetic (associativity,
+commutativity, distributivity, neutral elements $0$ and $1$, additive inverses,
+and multiplicative inverses for every non-zero element). Standard examples are
+$\mathbb{Q}$, $\R$ and $\C$. In these notes $\F$ is always $\R$ or $\C$; we
+need $\C$ as soon as complex exponentials enter.
+
+\begin{definition}[Vector space]
+  \label{def:vector-space}
+  Let $\F$ be a field and $V \neq \emptyset$ a set equipped with two maps
+  \[
+    +\colon V \times V \to V,\ (v, w) \mapsto v + w
+    \qquad\text{and}\qquad
+    \cdot\colon \F \times V \to V,\ (\lambda, v) \mapsto \lambda \cdot v,
+  \]
+  called \emph{vector addition} and \emph{scalar multiplication}. Then $V$
+  (together with $+$ and $\cdot$) is called an \emph{$\F$-vector space} if the
+  following eight rules hold.
+
+  \smallskip
+  \noindent\textbf{(a)} Vector addition: for all $u, v, w \in V$,
+  \begin{enumerate}[label=(V\arabic*), ref=V\arabic*, leftmargin=3.2em]
+    \item\label{ax:add-assoc} $u + (v + w) = (u + v) + w$
+          \hfill (associativity)
+    \item\label{ax:zero} there is an element $\zv \in V$ with
+          $v + \zv = v$ for all $v \in V$
+          \hfill (neutral element)
+    \item\label{ax:neg} for every $v \in V$ there is an element
+          $-v \in V$ with $v + (-v) = \zv$
+          \hfill (inverse elements)
+    \item\label{ax:add-comm} $v + w = w + v$
+          \hfill (commutativity)
+  \end{enumerate}
+  \noindent\textbf{(b)} Scalar multiplication: for all $v, w \in V$ and
+  $\lambda, \mu \in \F$,
+  \begin{enumerate}[label=(V\arabic*), ref=V\arabic*, leftmargin=3.2em, resume]
+    \item\label{ax:smul-assoc} $\lambda \cdot (\mu \cdot v) = (\lambda\mu) \cdot v$
+          \hfill (compatibility)
+    \item\label{ax:one} $1 \cdot v = v$
+          \hfill (unit)
+    \item\label{ax:dist-vec} $\lambda \cdot (v + w) = \lambda \cdot v + \lambda \cdot w$
+          \hfill (distributivity over $V$)
+    \item\label{ax:dist-scal} $(\lambda + \mu) \cdot v = \lambda \cdot v + \mu \cdot v$
+          \hfill (distributivity over $\F$)
+  \end{enumerate}
+  The elements of $V$ are called \emph{vectors}, the elements of $\F$
+  \emph{scalars}, and $\zv$ the \emph{zero vector}.
+\end{definition}
+
+\subsection{Reading the definition}
+
+\paragraph{The two operations.}
+Both operations are \emph{maps} that land in $V$: adding two vectors, or
+scaling a vector, never leaves $V$ (``closure'' is built into the
+definition). Note the asymmetry: addition combines two vectors, while scalar
+multiplication combines a scalar \emph{from outside} $V$ with a vector. There
+is, in general, no way to multiply two vectors.
+
+\paragraph{Rules \eqref{ax:add-assoc}--\eqref{ax:add-comm}: $(V,+)$ is an abelian group.}
+The first block involves only vector addition and says that $(V, +)$ is an
+\emph{abelian (commutative) group}.
+\begin{itemize}
+  \item \eqref{ax:add-assoc} lets us drop brackets: $u + v + w$ is unambiguous.
+  \item \eqref{ax:zero} demands a vector that changes nothing when added. We
+        write it $\zv$ rather than $0$ to keep it apart from the scalar
+        $0 \in \F$; in $\R^n$ it is the zero tuple, for functions it is the
+        function that is identically zero.
+        Note the order of quantifiers: \emph{one} $\zv$ works for
+        \emph{all} $v$. This rule also makes the assumption $V \neq \emptyset$
+        automatic.
+  \item \eqref{ax:neg} asks that every vector can be undone. Here the order
+        of quantifiers is reversed: $-v$ depends on $v$. The symbol $-v$ is,
+        for now, just a name; that it equals $(-1)\cdot v$ is a consequence
+        of the axioms, not part of them.
+  \item \eqref{ax:add-comm} says the order of summands does not matter.
+\end{itemize}
+
+\paragraph{Rules \eqref{ax:smul-assoc}--\eqref{ax:dist-scal}: scalars act compatibly.}
+The second block ties the scalar multiplication to the arithmetic of $\F$ and
+to the vector addition. Here the notation is deliberately \emph{overloaded},
+and it pays to read every symbol carefully:
+\begin{itemize}
+  \item In \eqref{ax:smul-assoc}, the left side scales twice in $V$, while
+        $\lambda\mu$ on the right is the product \emph{in the field}. Scaling
+        by $\mu$ and then by $\lambda$ is the same as scaling once by
+        $\lambda\mu$.
+  \item In \eqref{ax:one}, $1$ is the multiplicative identity of $\F$.
+        This rule is not redundant: the ``lazy'' multiplication
+        $\lambda \cdot v \coloneqq \zv$ for all $\lambda, v$ satisfies
+        \eqref{ax:smul-assoc}, \eqref{ax:dist-vec} and \eqref{ax:dist-scal}
+        on any abelian group, but violates \eqref{ax:one} as soon as
+        $V \neq \{\zv\}$. Rule \eqref{ax:one} forces scalar multiplication to
+        genuinely act.
+  \item In \eqref{ax:dist-vec}, both $+$ signs are vector addition: scaling
+        distributes over sums of vectors.
+  \item In \eqref{ax:dist-scal}, the $+$ on the left is addition \emph{in
+        $\F$}, the one on the right is addition \emph{in $V$}. This rule is
+        the bridge between the two additions.
+\end{itemize}
+
+\paragraph{What the definition does not say.}
+Nothing in \cref{def:vector-space} refers to arrows, lengths, angles or
+coordinates. A vector is any element of a set where the eight rules hold.
+This is precisely what will allow polynomials and signals to be treated as
+vectors. Lengths and angles are \emph{additional} structure, supplied later by
+an inner product.
 
 % ===========================================================================
 % Back matter

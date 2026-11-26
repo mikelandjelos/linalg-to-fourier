@@ -4,7 +4,8 @@
 % ---------------------------------------------------------------------------
 \documentclass[aspectratio=169,11pt]{beamer}
 
-\usetheme[progressbar=frametitle, numbering=fraction, sectionpage=progressbar]{metropolis}
+\usetheme[progressbar=frametitle, numbering=fraction, sectionpage=progressbar,
+          block=fill]{metropolis}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -16,6 +17,23 @@
 \pgfplotsset{compat=1.18}
 
 \input{../shared/notation}
+
+% Colour coding: definitions green, examples blue.
+\usepackage{etoolbox}
+\colorlet{defcolor}{green!45!black}
+\colorlet{excolor}{blue!55!black}
+\AtBeginEnvironment{definition}{%
+  \setbeamercolor{block title}{fg=white, bg=defcolor}%
+  \setbeamercolor{block body}{fg=normal text.fg, bg=defcolor!6}}
+\setbeamercolor{block title example}{fg=white, bg=excolor}
+\setbeamercolor{block body example}{fg=normal text.fg, bg=excolor!6}
+
+% Small source line at the bottom of a frame.
+\newcommand{\source}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0pt, xshift=0.6cm, yshift=0.25cm]
+      at (current page.south west) {\scriptsize\color{gray} Source: #1};
+  \end{tikzpicture}}
 
 % Speaker notes: uncomment to produce a notes-on-second-screen PDF.
 % \usepackage{pgfpages}
@@ -199,6 +217,45 @@
 
 \section{Vector Spaces \& Geometry}           %  8 min | Core
 % TODO: basis, coordinates, inner product, orthogonality
+
+\begin{frame}{Vector spaces}
+  \begin{definition}[Vector space]
+    Let $\F$ be a field and $V \neq \emptyset$ a set with two operations
+    \[
+      +\colon V \times V \to V \quad\text{(vector addition)}, \qquad
+      \cdot\colon \F \times V \to V \quad\text{(scalar multiplication)}.
+    \]
+    $V$ is an \textbf{$\F$-vector space} if for all $u, v, w \in V$ and
+    $\lambda, \mu \in \F$:
+    \vspace{0.3em}
+    \begin{columns}[T]
+      \begin{column}{0.48\textwidth}
+        \textit{$(V, +)$ is an abelian group}
+        \begin{description}[(V8)]
+          \item[(V1)] $u + (v + w) = (u + v) + w$
+          \item[(V2)] $\exists\, \zv \in V\colon\ v + \zv = v$
+          \item[(V3)] $\exists\, {-v} \in V\colon\ v + (-v) = \zv$
+          \item[(V4)] $v + w = w + v$
+        \end{description}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \textit{scalar multiplication is compatible}
+        \begin{description}[(V8)]
+          \item[(V5)] $\lambda \cdot (\mu \cdot v) = (\lambda\mu) \cdot v$
+          \item[(V6)] $1 \cdot v = v$
+          \item[(V7)] $\lambda \cdot (v + w) = \lambda \cdot v + \lambda \cdot w$
+          \item[(V8)] $(\lambda + \mu) \cdot v = \lambda \cdot v + \mu \cdot v$
+        \end{description}
+      \end{column}
+    \end{columns}
+    \vspace{0.3em}
+    Elements of $V$ are called \emph{vectors}, elements of $\F$ \emph{scalars}.
+  \end{definition}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 1}
+
+  \note{Stress: two different "+" in (V8), two different products in (V5).
+        Throughout the lecture $\F = \R$ or $\C$.}
+\end{frame}
 
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
