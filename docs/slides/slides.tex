@@ -270,16 +270,34 @@
     $(\lambda \cdot f)(x) \coloneqq \lambda\, f(x)$.
     \hfill{\small\color{gray}rules hold \emph{point by point}}
   \end{example}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 2}
+
+  \note{Prove on the board: one rule for matrices, one for functions.
+        Matrices with $n = 1$ give $\C^m$; signals live in spaces like $\Fun(I)$.}
+\end{frame}
+
+\begin{frame}{Linear subspaces}
+  \begin{definition}[Linear subspace]
+    Let $V$ be an $\F$-vector space. $U \subseteq V$ is a
+    \textbf{linear subspace} if
+    \begin{description}[(S3)]
+      \item[(S1)] $\zv \in U$
+      \item[(S2)] $u, v \in U \implies u + v \in U$
+      \item[(S3)] $\lambda \in \F,\ u \in U \implies \lambda \cdot u \in U$
+    \end{description}
+  \end{definition}
+  {\small A subspace is a vector space with the inherited operations:
+  (V1), (V4)--(V8) hold in all of $V$; (S1) gives (V2); (S3) gives
+  $-u = (-1)\cdot u \in U$.}
   \pause
   \begin{example}[Polynomials $\Poly(\R) = \{p\colon \R \to \R \mid p(x) = \textstyle\sum_{k=0}^{n} a_k x^k\}$]
-    Same operations as in $\Fun(\R)$.
-    \hfill{\small\color{gray}closed under $+$ and $\cdot$; rules inherited}
+    A subspace of $\Fun(\R)$: zero is a polynomial, and sums and scalar
+    multiples of polynomials are polynomials.
   \end{example}
   \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 2}
 
-  \note{Prove on the board: one rule for matrices, one for functions, and
-        closure for polynomials. Matrices with $n = 1$ give $\C^m$; signals
-        live in spaces like $\Fun(I)$.}
+  \note{Board: closure under $+$ by padding coefficients.
+        Exercise in the notes: $\Poly_2(\R)$, degree $\le 2$.}
 \end{frame}
 
 \section{Projection \& Least Squares}         % 10 min | Core

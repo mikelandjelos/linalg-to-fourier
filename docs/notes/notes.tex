@@ -536,23 +536,93 @@ corresponding rule of arithmetic in the field.
   exponentials later on.
 \end{remark}
 
+\subsection{Linear subspaces}
+
+Polynomials are functions, so $\Poly(\R)$ sits inside $\Fun(\R)$ and uses
+the same operations. Rather than checking all eight rules again, we identify
+what a subset must satisfy to inherit the vector-space structure. First, two
+small rules that follow from the axioms.
+
+\begin{lemma}
+  \label{lem:zero-times}
+  Let $V$ be an $\F$-vector space and $v \in V$. Then
+  \begin{enumerate}[label=(\roman*)]
+    \item $0 \cdot v = \zv$, and
+    \item $v + (-1) \cdot v = \zv$, i.e.\ $(-1) \cdot v$ is an additive
+          inverse of $v$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) By \eqref{ax:dist-scal}, $0 \cdot v = (0 + 0) \cdot v
+  = 0 \cdot v + 0 \cdot v$. Adding an inverse $-(0 \cdot v)$ to both sides
+  and using \eqref{ax:add-assoc}, \eqref{ax:neg}, \eqref{ax:zero} gives
+  $\zv = 0 \cdot v$.
+  (ii) By \eqref{ax:one}, \eqref{ax:dist-scal} and (i),
+  $v + (-1) \cdot v = 1 \cdot v + (-1) \cdot v = (1 + (-1)) \cdot v
+  = 0 \cdot v = \zv$.
+\end{proof}
+
+\begin{definition}[Linear subspace]
+  \label{def:subspace}
+  Let $V$ be an $\F$-vector space. A subset $U \subseteq V$ is called a
+  \emph{linear subspace} of $V$ if
+  \begin{enumerate}[label=(S\arabic*), ref=S\arabic*, leftmargin=3.2em]
+    \item\label{sub:zero} $\zv \in U$
+          \hfill (contains the zero vector)
+    \item\label{sub:add} $u, v \in U \implies u + v \in U$
+          \hfill (closed under addition)
+    \item\label{sub:smul} $\lambda \in \F,\ u \in U \implies \lambda \cdot u \in U$
+          \hfill (closed under scalar multiplication)
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}
+  \label{prop:subspace-is-vs}
+  A linear subspace $U$ of an $\F$-vector space $V$, with the operations of
+  $V$ restricted to $U$, is itself an $\F$-vector space.
+\end{proposition}
+
+\begin{proof}
+  By \eqref{sub:add} and \eqref{sub:smul} the restricted operations are maps
+  $U \times U \to U$ and $\F \times U \to U$, and $U \neq \emptyset$ by
+  \eqref{sub:zero}. Rules \eqref{ax:add-assoc}, \eqref{ax:add-comm} and
+  \eqref{ax:smul-assoc}--\eqref{ax:dist-scal} are equations that hold for
+  \emph{all} elements of $V$, hence in particular for those of $U$. The
+  remaining two rules demand that certain elements \emph{exist in $U$}:
+  \eqref{ax:zero} holds because $\zv \in U$ by \eqref{sub:zero}, and
+  \eqref{ax:neg} holds because for $u \in U$ the vector $(-1) \cdot u$ lies
+  in $U$ by \eqref{sub:smul} and is an inverse of $u$ by
+  \cref{lem:zero-times}.
+\end{proof}
+
+\begin{remark}
+  Given \eqref{sub:smul}, condition \eqref{sub:zero} is equivalent to
+  $U \neq \emptyset$: if $u \in U$, then $\zv = 0 \cdot u \in U$ by
+  \cref{lem:zero-times}. Stating it as $\zv \in U$ gives the quickest test
+  in practice. For instance, a line in $\R^2$ that does not pass through the
+  origin does not contain $\zv$, so it is not a subspace.
+\end{remark}
+
 \begin{example}[Polynomials]
   \label{ex:polynomials}
-  Let $V = \Poly(\R)$ be the set of polynomial functions
+  Let $\Poly(\R)$ be the set of polynomial functions
   \[
     p\colon \R \to \R, \qquad p(x) = a_0 + a_1 x + \dots + a_n x^n
-    \qquad (n \in \N_0,\ a_0, \dots, a_n \in \R),
+    \qquad (n \in \N_0,\ a_0, \dots, a_n \in \R).
   \]
-  with $\F = \R$ and the same pointwise operations as in
-  \cref{ex:functions} (with $I = \R$).
-  \emph{Claim:} $\Poly(\R)$ is an $\R$-vector space.
+  \emph{Claim:} $\Poly(\R)$ is a linear subspace of $\Fun(\R)$
+  (\cref{ex:functions} with $I = \R$); hence, by
+  \cref{prop:subspace-is-vs}, an $\R$-vector space.
 
   \begin{proof}
-    Note that $\Poly(\R) \subseteq \Fun(\R)$. We do not need to check all
-    eight rules again; it suffices to show that the operations do not lead
-    out of $\Poly(\R)$, and that the zero vector and the inverses lie in it.
+    Clearly $\Poly(\R) \subseteq \Fun(\R)$. We check
+    \eqref{sub:zero}--\eqref{sub:smul}.
 
-    \emph{Closure under $+$.} Let $p(x) = \sum_{k=0}^{n} a_k x^k$ and
+    \eqref{sub:zero} The zero function is the polynomial with $n = 0$,
+    $a_0 = 0$.
+
+    \eqref{sub:add} Let $p(x) = \sum_{k=0}^{n} a_k x^k$ and
     $q(x) = \sum_{k=0}^{m} b_k x^k$. Padding with zero coefficients
     ($a_k \coloneqq 0$ for $k > n$, $b_k \coloneqq 0$ for $k > m$) and
     setting $N = \max(n, m)$,
@@ -562,31 +632,46 @@ corresponding rule of arithmetic in the field.
     \]
     which is again a polynomial function.
 
-    \emph{Closure under $\cdot$.} For $\lambda \in \R$,
+    \eqref{sub:smul} For $\lambda \in \R$,
     $(\lambda \cdot p)(x) = \lambda \sum_{k=0}^{n} a_k x^k
     = \sum_{k=0}^{n} (\lambda a_k)\, x^k \in \Poly(\R)$.
-
-    \emph{Zero and inverses.} The zero function is the polynomial with
-    $n = 0$, $a_0 = 0$. For $p \in \Poly(\R)$, the function $-p$ from
-    \cref{ex:functions} is $(-p)(x) = \sum_{k=0}^{n} (-a_k)\, x^k$, again a
-    polynomial.
-
-    \emph{The rules.} Rules \eqref{ax:add-assoc}, \eqref{ax:add-comm} and
-    \eqref{ax:smul-assoc}--\eqref{ax:dist-scal} are equations that hold for
-    \emph{all} functions in $\Fun(\R)$ by \cref{ex:functions}, hence in
-    particular for polynomial functions. Rules \eqref{ax:zero} and
-    \eqref{ax:neg} require certain elements to \emph{exist in $V$}; we have
-    just shown that $\zv$ and $-p$ are polynomials.
   \end{proof}
 \end{example}
 
-\begin{remark}
-  The argument in \cref{ex:polynomials} is an instance of a general
-  shortcut: a non-empty subset of a vector space that is closed under both
-  operations is itself a vector space (a \emph{subspace}). We will use this
-  idea repeatedly, for instance for spaces of periodic or square-integrable
-  functions inside $\Fun(\R)$.
-\end{remark}
+Subspaces will appear repeatedly, for instance spaces of periodic or
+square-integrable functions inside $\Fun(\R)$, and the span of finitely many
+harmonics.
+
+\begin{exercise}[Polynomials of degree at most two]
+  \label{exc:poly2}
+  Let $\Poly_2(\R) \coloneqq \{ p \in \Poly(\R) \mid
+  p(x) = a_0 + a_1 x + a_2 x^2,\ a_0, a_1, a_2 \in \R \}$.
+  \begin{enumerate}
+    \item Show that $\Poly_2(\R)$ is a linear subspace of $\Poly(\R)$, and
+          hence an $\R$-vector space.
+    \item Is the set of polynomials of degree \emph{exactly} two,
+          $\{ p \mid p(x) = a_0 + a_1 x + a_2 x^2,\ a_2 \neq 0 \}$,
+          a linear subspace? Justify your answer.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item \eqref{sub:zero}: the zero function is $0 + 0x + 0x^2$.
+          \eqref{sub:add}: for $p(x) = a_0 + a_1 x + a_2 x^2$ and
+          $q(x) = b_0 + b_1 x + b_2 x^2$,
+          $(p + q)(x) = (a_0 + b_0) + (a_1 + b_1)x + (a_2 + b_2)x^2
+          \in \Poly_2(\R)$.
+          \eqref{sub:smul}: $(\lambda \cdot p)(x) = \lambda a_0 + \lambda a_1 x
+          + \lambda a_2 x^2 \in \Poly_2(\R)$.
+          By \cref{prop:subspace-is-vs}, $\Poly_2(\R)$ is an $\R$-vector
+          space. (It is the space from the motivation, where
+          $3 + 2x + x^2$ had coordinates $(3,2,1)$.)
+    \item No. It violates \eqref{sub:zero}, since the zero function has
+          $a_2 = 0$. It also violates \eqref{sub:add}: $p(x) = x^2 + x$ and
+          $q(x) = -x^2$ both have degree two, but $(p + q)(x) = x$ does not.
+  \end{enumerate}
+\end{solution}
 
 % ===========================================================================
 % Back matter
