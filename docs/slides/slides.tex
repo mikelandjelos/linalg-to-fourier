@@ -424,6 +424,38 @@
   \source{Axler, \emph{Linear Algebra Done Right}, \S\S2A--2B}
 \end{frame}
 
+\begin{frame}{Examples: dimension}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{example}[$\dim \Poly_0(\R) = 1$]
+        constant functions; \ basis $(x \mapsto 1)$
+      \end{example}
+      \pause
+      \begin{example}[$\dim \Poly_2(\R) = 3$]
+        degree $\le 2$; \ basis $(x \mapsto 1,\ x \mapsto x,\ x \mapsto x^2)$
+      \end{example}
+    \end{column}
+    \pause
+    \begin{column}{0.49\textwidth}
+      \begin{example}[$\dim \Fun(\R) = \infty$]
+        $(1, x, \dots, x^n)$ independent for every $n$
+      \end{example}
+      \pause
+      \begin{example}[$\dim \C^{2 \times 3} = 6$]
+        over $\C$; \ basis: matrix units $E_{ij}$
+      \end{example}
+    \end{column}
+  \end{columns}
+  \pause
+  \vspace{0.6em}
+  {\small Independence of $(1, x, x^2)$: if $\lambda_0 + \lambda_1 x +
+  \lambda_2 x^2 = 0$ \emph{for all} $x$, evaluate at $x = 0, 1, -1$
+  $\Rightarrow$ all $\lambda_i = 0$.}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}}
+
+  \note{Over $\R$, $\C^{2\times 3}$ has dimension 12: $E_{ij}$ and $\jj E_{ij}$.}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 

@@ -892,9 +892,147 @@ state without proof.
   vectors.
 \end{proof}
 
-When the field matters we write $\dim_{\F} V$; the remark after
-\cref{ex:complex-plane} anticipated that $\dim_{\R} \C = 2$ while
-$\dim_{\C} \C = 1$.
+When the field matters we write $\dim_{\F} V$.
+
+\paragraph{Examples.}
+To show $\dim V = n$ it suffices to exhibit one basis with $n$ elements,
+i.e.\ to check that it spans $V$ and is linearly independent. Recall
+$m_k(x) = x^k$.
+
+\begin{example}[Constant functions]
+  \label{ex:dim-p0}
+  $\dim \Poly_0(\R) = 1$, with basis $\mathcal{B} = (m_0) = (x \mapsto 1)$.
+
+  \begin{proof}
+    \emph{Spans:} every $p \in \Poly_0(\R)$ is constant, $p(x) = a_0$, so
+    $p = a_0 \cdot m_0$.
+    \emph{Independent:} if $\lambda \cdot m_0 = \zv$, then evaluating at any
+    point, e.g.\ $x = 0$, gives $\lambda \cdot 1 = 0$, so $\lambda = 0$.
+  \end{proof}
+\end{example}
+
+\begin{example}[Polynomials of degree at most two]
+  \label{ex:dim-p2}
+  $\dim \Poly_2(\R) = 3$, with basis
+  $\mathcal{B} = (m_0, m_1, m_2) = (x \mapsto 1,\ x \mapsto x,\ x \mapsto x^2)$.
+
+  \begin{proof}
+    \emph{Spans:} by definition every $p \in \Poly_2(\R)$ is
+    $p = a_0 m_0 + a_1 m_1 + a_2 m_2$.
+    \emph{Independent:} suppose $\lambda_0 + \lambda_1 x + \lambda_2 x^2 = 0$
+    for \emph{all} $x \in \R$ (this is what $= \zv$ means in a function
+    space). Evaluating at three points,
+    \[
+      x = 0\colon\ \lambda_0 = 0, \qquad
+      x = 1\colon\ \lambda_0 + \lambda_1 + \lambda_2 = 0, \qquad
+      x = -1\colon\ \lambda_0 - \lambda_1 + \lambda_2 = 0 .
+    \]
+    The first gives $\lambda_0 = 0$; adding and subtracting the other two
+    gives $\lambda_2 = 0$ and $\lambda_1 = 0$.
+  \end{proof}
+
+  In this basis $3 + 2x + x^2$ has coordinates $(3, 2, 1)$: the polynomial
+  row of the table in the motivation.
+\end{example}
+
+For longer families of monomials, evaluating at points becomes tedious; a
+cleaner argument uses derivatives.
+
+\begin{lemma}
+  \label{lem:monomials}
+  For every $n \in \N_0$ the monomials $(m_0, m_1, \dots, m_n)$ are linearly
+  independent in $\Fun(\R)$.
+\end{lemma}
+
+\begin{proof}
+  Suppose $p(x) \coloneqq \sum_{k=0}^{n} \lambda_k x^k = 0$ for all
+  $x \in \R$. Then $p$ is the zero function, so all its derivatives vanish
+  too. Differentiating $k$ times kills the terms of degree below $k$, and
+  evaluating at $x = 0$ kills those of degree above $k$:
+  $p^{(k)}(0) = k!\, \lambda_k$. Hence $k!\,\lambda_k = 0$, i.e.\
+  $\lambda_k = 0$, for $k = 0, \dots, n$.
+\end{proof}
+
+Since $(m_0, \dots, m_n)$ also spans $\Poly_n(\R)$ by definition,
+$\dim \Poly_n(\R) = n + 1$.
+
+\begin{example}[All functions]
+  \label{ex:dim-fun}
+  $\dim \Fun(\R) = \infty$.
+
+  \begin{proof}
+    By \cref{lem:monomials}, $\Fun(\R)$ contains the linearly independent
+    family $(m_0, \dots, m_{n-1})$ of $n$ vectors for every $n \in \N$, so
+    $\dim \Fun(\R) = \infty$ by \cref{cor:infinite-dim}.
+  \end{proof}
+
+  The same argument shows $\dim \Poly(\R) = \infty$.
+\end{example}
+
+\begin{remark}
+  \label{rem:hamel}
+  $\Poly(\R)$ has the infinite basis $\{m_0, m_1, m_2, \dots\}$: it spans,
+  since every polynomial is a \emph{finite} combination of monomials, and it
+  is linearly independent by \cref{lem:monomials}. For $\Fun(\R)$ no basis
+  in the sense of \cref{def:basis} can be written down explicitly. This is
+  one reason why, for spaces of signals, we will relax ``finite linear
+  combination'' to ``convergent infinite series'' (\cref{rem:finite-sums}),
+  leading to the notion of a \emph{Hilbert basis}, of which the Fourier
+  basis is the prime example.
+\end{remark}
+
+\begin{example}[Complex matrices]
+  \label{ex:dim-matrices}
+  $\dim_{\C} \C^{2 \times 3} = 6$, where $\C^{2 \times 3}$ is regarded as a
+  \emph{complex} vector space (\cref{ex:matrices}). A basis is given by the
+  six \emph{matrix units} $E_{ij}$ ($i = 1, 2$; $j = 1, 2, 3$), where
+  $E_{ij}$ has entry $1$ in position $(i, j)$ and $0$ elsewhere, e.g.
+  \[
+    E_{11} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+    E_{23} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+  \]
+
+  \begin{proof}
+    \emph{Spans:} every $A = (a_{ij})$ equals
+    $\sum_{i=1}^{2} \sum_{j=1}^{3} a_{ij} E_{ij}$, by comparing entries.
+    \emph{Independent:} $\sum_{i,j} \lambda_{ij} E_{ij}$ is the matrix with
+    entries $\lambda_{ij}$; it is the zero matrix only if every
+    $\lambda_{ij} = 0$.
+  \end{proof}
+
+  The same proof gives $\dim_{\F} \F^{m \times n} = mn$, and in particular
+  $\dim_{\F} \F^{m} = m$.
+\end{example}
+
+\begin{example}[The complex numbers over $\R$ and over $\C$]
+  \label{ex:dim-complex}
+  $\dim_{\R} \C = 2$ with basis $(1, \jj)$, and $\dim_{\C} \C = 1$ with
+  basis $(1)$.
+
+  \begin{proof}
+    \emph{Over $\R$.} Every $z = a + \jj b$ equals $a \cdot 1 + b \cdot \jj$
+    with $a, b \in \R$, so $(1, \jj)$ spans. If $\lambda_1 \cdot 1 +
+    \lambda_2 \cdot \jj = 0$ with $\lambda_1, \lambda_2 \in \R$, then the
+    real and imaginary parts give $\lambda_1 = \lambda_2 = 0$.
+
+    \emph{Over $\C$.} Every $z$ equals $z \cdot 1$ with the scalar
+    $z \in \C$, and $\lambda \cdot 1 = 0$ forces $\lambda = 0$.
+  \end{proof}
+
+  Over $\C$ the family $(1, \jj)$ is linearly \emph{dependent}:
+  $\jj \cdot 1 + (-1) \cdot \jj = 0$ is a non-trivial combination, which is
+  not available when only real coefficients are allowed.
+\end{example}
+
+\begin{remark}
+  Returning to the chain \eqref{eq:chain}, the dimensions are now precise:
+  \[
+    \underbrace{\{\zv\}}_{0} \subset \underbrace{\Poly_0(\R)}_{1}
+    \subset \underbrace{\Poly_1(\R)}_{2} \subset \underbrace{\Poly_2(\R)}_{3}
+    \subset \dots \subset \underbrace{\Poly(\R)}_{\infty}
+    \subset \underbrace{\Fun(\R)}_{\infty}.
+  \]
+\end{remark}
 
 Exercises for this section: exercise sheet, Section~2.
 
