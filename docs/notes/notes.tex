@@ -101,7 +101,7 @@ ordered bases, it describes three entirely different objects:
 \begin{remark}
   Two lessons follow. First, a vector and its coordinates are different
   things: changing the basis changes the coordinates but not the vector
-  (\cref{ex:poly-basis}). Second, functions qualify as vectors: adding signals
+  (see the exercise sheet). Second, functions qualify as vectors: adding signals
   and scaling them pointwise satisfies the vector-space axioms. For the third
   row of the table to be a genuine coordinate representation, the three
   cosines must be linearly independent; this will follow for free from their
@@ -163,55 +163,7 @@ coordinates), Fourier coordinates (projection onto harmonics in a function
 space), and the diagonal action of LTI systems (why these coordinates are the
 right ones).
 
-\subsection{Exercises}
-
-\begin{exercise}[Same vector, different coordinates]
-  \label{ex:poly-basis}
-  Find the coordinates of $p(t) = 3 + 2t + t^2$ with respect to the ordered
-  basis $\mathcal{B}' = (1,\; 1+t,\; 1+t+t^2)$.
-\end{exercise}
-
-\begin{solution}
-  Write $p = c_1 \cdot 1 + c_2(1+t) + c_3(1+t+t^2)$ and compare coefficients:
-  $t^2$: $c_3 = 1$; \ $t$: $c_2 + c_3 = 2$, so $c_2 = 1$; \ constant:
-  $c_1 + c_2 + c_3 = 3$, so $c_1 = 1$. Hence $[p]_{\mathcal{B}'} = (1,1,1)$,
-  while $[p]_{(1,t,t^2)} = (3,2,1)$: the same vector, different coordinates.
-\end{solution}
-
-\begin{exercise}[Complex exponential coordinates]
-  Using Euler's formula $\cos\theta = \tfrac12(\e^{\jj\theta} + \e^{-\jj\theta})$,
-  write \eqref{eq:multitone} as $x(t) = \sum_{k} a_k \e^{\jj k \wo t}$ and
-  list the nonzero $a_k$.
-\end{exercise}
-
-\begin{solution}
-  $a_{\pm1} = \tfrac32$, $a_{\pm2} = 1$, $a_{\pm3} = \tfrac12$, all other
-  $a_k = 0$. The signal is unchanged; in the exponential basis it has six
-  coordinates, satisfying $a_{-k} = \conj{a_k}$ because $x$ is real.
-\end{solution}
-
-\begin{exercise}[A first look at diagonalization]
-  Let $D = \frac{\mathrm{d}}{\mathrm{d}t}$ act on
-  $W = \spn\{\cos \wo t, \sin \wo t\}$.
-  \begin{enumerate}
-    \item Find the matrix of $D$ in the basis $(\cos\wo t, \sin\wo t)$.
-          Is it diagonal?
-    \item Find the matrix of $D$ in the basis
-          $(\e^{\jj\wo t}, \e^{-\jj\wo t})$ of the complexified space.
-  \end{enumerate}
-\end{exercise}
-
-\begin{solution}
-  \begin{enumerate}
-    \item $D\cos\wo t = -\wo \sin\wo t$ and $D\sin\wo t = \wo\cos\wo t$, so
-          $[D] = \begin{psmallmatrix} 0 & \wo \\ -\wo & 0 \end{psmallmatrix}$,
-          which is not diagonal: $D$ mixes cosine and sine.
-    \item $D\e^{\pm\jj\wo t} = \pm\jj\wo\,\e^{\pm\jj\wo t}$, so
-          $[D] = \diag(\jj\wo, -\jj\wo)$. Complex exponentials are
-          eigenfunctions of differentiation, a first instance of the
-          diagonalization that holds for all LTI systems.
-  \end{enumerate}
-\end{solution}
+Exercises for this section: exercise sheet, Section~1.
 
 % ===========================================================================
 \section{Vector Spaces and Geometry}
@@ -678,36 +630,7 @@ Subspaces will appear repeatedly, for instance spaces of periodic or
 square-integrable functions inside $\Fun(\R)$, and the span of finitely many
 harmonics.
 
-\begin{exercise}[Polynomials of degree at most two]
-  \label{exc:poly2}
-  Let $\Poly_2(\R) \coloneqq \{ p \in \Poly(\R) \mid
-  p(x) = a_0 + a_1 x + a_2 x^2,\ a_0, a_1, a_2 \in \R \}$.
-  \begin{enumerate}
-    \item Show that $\Poly_2(\R)$ is a linear subspace of $\Poly(\R)$, and
-          hence an $\R$-vector space.
-    \item Is the set of polynomials of degree \emph{exactly} two,
-          $\{ p \mid p(x) = a_0 + a_1 x + a_2 x^2,\ a_2 \neq 0 \}$,
-          a linear subspace? Justify your answer.
-  \end{enumerate}
-\end{exercise}
-
-\begin{solution}
-  \begin{enumerate}
-    \item \eqref{sub:zero}: the zero function is $0 + 0x + 0x^2$.
-          \eqref{sub:add}: for $p(x) = a_0 + a_1 x + a_2 x^2$ and
-          $q(x) = b_0 + b_1 x + b_2 x^2$,
-          $(p + q)(x) = (a_0 + b_0) + (a_1 + b_1)x + (a_2 + b_2)x^2
-          \in \Poly_2(\R)$.
-          \eqref{sub:smul}: $(\lambda \cdot p)(x) = \lambda a_0 + \lambda a_1 x
-          + \lambda a_2 x^2 \in \Poly_2(\R)$.
-          By \cref{prop:subspace-is-vs}, $\Poly_2(\R)$ is an $\R$-vector
-          space. (It is the space from the motivation, where
-          $3 + 2x + x^2$ had coordinates $(3,2,1)$.)
-    \item No. It violates \eqref{sub:zero}, since the zero function has
-          $a_2 = 0$. It also violates \eqref{sub:add}: $p(x) = x^2 + x$ and
-          $q(x) = -x^2$ both have degree two, but $(p + q)(x) = x$ does not.
-  \end{enumerate}
-\end{solution}
+Exercises for this section: exercise sheet, Section~2.
 
 % ===========================================================================
 % Back matter

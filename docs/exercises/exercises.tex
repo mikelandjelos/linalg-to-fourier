@@ -1,0 +1,128 @@
+% ---------------------------------------------------------------------------
+% exercises/exercises.tex -- exercise sheet with solutions, one section per
+% notes section. Build: from docs/, run `make exercises` (after `make notes`,
+% because references into the notes are read from notes.aux).
+% ---------------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{xr-hyper}                      % must precede hyperref
+\input{../shared/article-preamble}
+\externaldocument[N-]{../notes/notes}
+
+% Reference into the notes, e.g. \notesref{Definition}{def:subspace}.
+% (\cref does not work with xr-hyper labels, hence the explicit name.)
+\newcommand{\notesref}[2]{Notes, #1~\ref{N-#2}}
+
+% ---- Solutions on/off -----------------------------------------------------
+% \solutionsfalse produces a problem sheet without solutions.
+\usepackage{environ}
+\newif\ifsolutions
+\solutionstrue
+\ifsolutions\else\RenewEnviron{solution}{}\fi
+
+\hypersetup{pdftitle={\doctitle: Exercises}, pdfauthor={\docauthor}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \doctitle\par}
+  \vspace{0.4em}
+  {\Large Exercises\ifsolutions{} with solutions\fi\par}
+  \vspace{0.4em}
+  {\large \docauthor \quad\textperiodcentered\quad \docdate\par}
+\end{center}
+\vspace{1em}
+
+Sections follow the lecture notes. References of the form
+``Notes, Definition~2.1'' point to the notes.
+
+\tableofcontents
+
+% ===========================================================================
+\section{Motivation}
+% ===========================================================================
+
+\begin{exercise}[Same vector, different coordinates]
+  \label{ex:poly-basis}
+  Find the coordinates of $p(t) = 3 + 2t + t^2$ with respect to the ordered
+  basis $\mathcal{B}' = (1,\; 1+t,\; 1+t+t^2)$.
+\end{exercise}
+
+\begin{solution}
+  Write $p = c_1 \cdot 1 + c_2(1+t) + c_3(1+t+t^2)$ and compare coefficients:
+  $t^2$: $c_3 = 1$; \ $t$: $c_2 + c_3 = 2$, so $c_2 = 1$; \ constant:
+  $c_1 + c_2 + c_3 = 3$, so $c_1 = 1$. Hence $[p]_{\mathcal{B}'} = (1,1,1)$,
+  while $[p]_{(1,t,t^2)} = (3,2,1)$: the same vector, different coordinates.
+\end{solution}
+
+\begin{exercise}[Complex exponential coordinates]
+  Using Euler's formula $\cos\theta = \tfrac12(\e^{\jj\theta} + \e^{-\jj\theta})$,
+  write the multitone signal (Notes, \eqref{N-eq:multitone}) as $x(t) = \sum_{k} a_k \e^{\jj k \wo t}$ and
+  list the nonzero $a_k$.
+\end{exercise}
+
+\begin{solution}
+  $a_{\pm1} = \tfrac32$, $a_{\pm2} = 1$, $a_{\pm3} = \tfrac12$, all other
+  $a_k = 0$. The signal is unchanged; in the exponential basis it has six
+  coordinates, satisfying $a_{-k} = \conj{a_k}$ because $x$ is real.
+\end{solution}
+
+\begin{exercise}[A first look at diagonalization]
+  Let $D = \frac{\mathrm{d}}{\mathrm{d}t}$ act on
+  $W = \spn\{\cos \wo t, \sin \wo t\}$.
+  \begin{enumerate}
+    \item Find the matrix of $D$ in the basis $(\cos\wo t, \sin\wo t)$.
+          Is it diagonal?
+    \item Find the matrix of $D$ in the basis
+          $(\e^{\jj\wo t}, \e^{-\jj\wo t})$ of the complexified space.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item $D\cos\wo t = -\wo \sin\wo t$ and $D\sin\wo t = \wo\cos\wo t$, so
+          $[D] = \begin{psmallmatrix} 0 & \wo \\ -\wo & 0 \end{psmallmatrix}$,
+          which is not diagonal: $D$ mixes cosine and sine.
+    \item $D\e^{\pm\jj\wo t} = \pm\jj\wo\,\e^{\pm\jj\wo t}$, so
+          $[D] = \diag(\jj\wo, -\jj\wo)$. Complex exponentials are
+          eigenfunctions of differentiation, a first instance of the
+          diagonalization that holds for all LTI systems.
+  \end{enumerate}
+\end{solution}
+
+% ===========================================================================
+\section{Vector Spaces and Geometry}
+% ===========================================================================
+
+\begin{exercise}[Polynomials of degree at most two]
+  \label{exc:poly2}
+  Let $\Poly_2(\R) \coloneqq \{ p \in \Poly(\R) \mid
+  p(x) = a_0 + a_1 x + a_2 x^2,\ a_0, a_1, a_2 \in \R \}$.
+  \begin{enumerate}
+    \item Show that $\Poly_2(\R)$ is a linear subspace of $\Poly(\R)$, and
+          hence an $\R$-vector space.
+    \item Is the set of polynomials of degree \emph{exactly} two,
+          $\{ p \mid p(x) = a_0 + a_1 x + a_2 x^2,\ a_2 \neq 0 \}$,
+          a linear subspace? Justify your answer.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item \eqref{N-sub:zero}: the zero function is $0 + 0x + 0x^2$.
+          \eqref{N-sub:add}: for $p(x) = a_0 + a_1 x + a_2 x^2$ and
+          $q(x) = b_0 + b_1 x + b_2 x^2$,
+          $(p + q)(x) = (a_0 + b_0) + (a_1 + b_1)x + (a_2 + b_2)x^2
+          \in \Poly_2(\R)$.
+          \eqref{N-sub:smul}: $(\lambda \cdot p)(x) = \lambda a_0 + \lambda a_1 x
+          + \lambda a_2 x^2 \in \Poly_2(\R)$.
+          By \notesref{Proposition}{prop:subspace-is-vs}, $\Poly_2(\R)$ is an $\R$-vector
+          space. (It is the space from the motivation, where
+          $3 + 2x + x^2$ had coordinates $(3,2,1)$.)
+    \item No. It violates \eqref{N-sub:zero}, since the zero function has
+          $a_2 = 0$. It also violates \eqref{N-sub:add}: $p(x) = x^2 + x$ and
+          $q(x) = -x^2$ both have degree two, but $(p + q)(x) = x$ does not.
+  \end{enumerate}
+\end{solution}
+
+\end{document}
