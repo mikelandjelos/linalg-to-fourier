@@ -125,4 +125,128 @@ Sections follow the lecture notes. References of the form
   \end{enumerate}
 \end{solution}
 
+\begin{exercise}[Dependence means redundancy]
+  \label{exc:dependence}
+  Let $k \ge 2$ and $v_1, \dots, v_k \in V$. Show that $(v_1, \dots, v_k)$
+  is linearly dependent if and only if some $v_i$ is a linear combination
+  of the other vectors.
+\end{exercise}
+
+\begin{solution}
+  ($\Rightarrow$) Let $\sum_j \lambda_j v_j = \zv$ with some
+  $\lambda_i \neq 0$. Solving for $v_i$ gives
+  $v_i = \sum_{j \ne i} \bigl(-\lambda_j / \lambda_i\bigr) v_j$; dividing by
+  $\lambda_i$ is allowed because $\F$ is a field.
+  ($\Leftarrow$) If $v_i = \sum_{j \ne i} \mu_j v_j$, then
+  $\sum_{j \ne i} \mu_j v_j + (-1) \cdot v_i = \zv$ is a linear combination
+  with the coefficient $-1 \ne 0$, so the family is dependent.
+\end{solution}
+
+\begin{exercise}[Spanning but not independent]
+  In $\R^2$, consider the family $\bigl((1,0),\ (1,1),\ (0,1)\bigr)$.
+  \begin{enumerate}
+    \item Show that it spans $\R^2$ but is linearly dependent.
+    \item Remove one vector to obtain a basis. Is the choice unique?
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item Every $(a, b) = a(1,0) + b(0,1)$, so already two of the vectors
+          span. Dependence: $1 \cdot (1,0) + (-1) \cdot (1,1) + 1 \cdot (0,1)
+          = (0,0)$.
+    \item Removing any one vector leaves a basis, e.g.\ $\bigl((1,0),
+          (0,1)\bigr)$ or $\bigl((1,0), (1,1)\bigr)$; each pair spans (the
+          third vector is a combination of the other two) and is
+          independent (neither vector is a multiple of the other). So the
+          choice is not unique, but every basis has $2 = \dim \R^2$
+          elements.
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Another basis of $\Poly_2(\R)$]
+  Show that $\mathcal{B}' = (1 + x,\ 1 - x,\ x^2)$ is a basis of
+  $\Poly_2(\R)$, and find the coordinates of $p(x) = 3 + 2x + x^2$ with
+  respect to $\mathcal{B}'$.
+\end{exercise}
+
+\begin{solution}
+  Writing $a(1 + x) + b(1 - x) + c x^2 = (a + b) + (a - b)x + c x^2$ and
+  comparing with $a_0 + a_1 x + a_2 x^2$ gives the system $a + b = a_0$,
+  $a - b = a_1$, $c = a_2$, with the unique solution
+  $a = \tfrac12(a_0 + a_1)$, $b = \tfrac12(a_0 - a_1)$, $c = a_2$. Existence
+  for every $p$ means $\mathcal{B}'$ spans; uniqueness (in particular for
+  $p = \zv$) means it is independent (Notes,
+  Proposition~\ref{N-prop:unique-rep}). For $p = 3 + 2x + x^2$:
+  $[p]_{\mathcal{B}'} = \bigl(\tfrac52, \tfrac12, 1\bigr)$.
+\end{solution}
+
+\begin{exercise}[A subspace defined by a condition]
+  Let $U \coloneqq \{ p \in \Poly_2(\R) \mid p(1) = 0 \}$.
+  \begin{enumerate}
+    \item Show that $U$ is a linear subspace of $\Poly_2(\R)$.
+    \item Find a basis of $U$ and $\dim U$.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item \eqref{N-sub:zero}: the zero function vanishes at $1$.
+          \eqref{N-sub:add}: $(p + q)(1) = p(1) + q(1) = 0$.
+          \eqref{N-sub:smul}: $(\lambda p)(1) = \lambda p(1) = 0$.
+    \item For $p(x) = a_0 + a_1 x + a_2 x^2$, $p(1) = 0$ means
+          $a_0 = -a_1 - a_2$, so
+          $p(x) = a_1 (x - 1) + a_2 (x^2 - 1)$. Hence
+          $(x - 1,\ x^2 - 1)$ spans $U$. It is independent: if
+          $\lambda_1 (x - 1) + \lambda_2 (x^2 - 1) = 0$ for all $x$, the
+          coefficient of $x^2$ gives $\lambda_2 = 0$ and then that of $x$
+          gives $\lambda_1 = 0$. So $\dim U = 2$: one linear condition
+          removed one dimension from $\dim \Poly_2(\R) = 3$.
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Complex matrices over $\R$]
+  Regard $\C^{2 \times 3}$ as a \emph{real} vector space (only real scalars
+  allowed). Find a basis and show $\dim_{\R} \C^{2 \times 3} = 12$.
+\end{exercise}
+
+\begin{solution}
+  Take the twelve matrices $E_{ij}$ and $\jj E_{ij}$ ($i = 1, 2$;
+  $j = 1, 2, 3$). Writing $a_{ij} = \alpha_{ij} + \jj \beta_{ij}$ with
+  $\alpha_{ij}, \beta_{ij} \in \R$, every $A = \sum_{i,j} \alpha_{ij}
+  E_{ij} + \sum_{i,j} \beta_{ij} (\jj E_{ij})$, so they span. If
+  $\sum \lambda_{ij} E_{ij} + \sum \mu_{ij} (\jj E_{ij}) = 0$ with real
+  coefficients, the $(i,j)$ entry is $\lambda_{ij} + \jj \mu_{ij} = 0$, so
+  $\lambda_{ij} = \mu_{ij} = 0$. Compare $\dim_{\R} \C = 2$: each complex
+  entry contributes two real dimensions.
+\end{solution}
+
+\begin{exercise}[Sinusoids of one frequency]
+  \label{exc:sinusoids}
+  Let $\wo > 0$ and consider $\cos(\wo t)$ and $\sin(\wo t)$ as elements of
+  $\Fun(\R)$.
+  \begin{enumerate}
+    \item Show that $(\cos \wo t,\ \sin \wo t)$ is linearly independent.
+    \item Show that every shifted cosine $t \mapsto A\cos(\wo t + \varphi)$
+          ($A, \varphi \in \R$) lies in $W \coloneqq
+          \spn(\cos \wo t, \sin \wo t)$, and find its coordinates.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item If $\lambda_1 \cos(\wo t) + \lambda_2 \sin(\wo t) = 0$ for all
+          $t$, then $t = 0$ gives $\lambda_1 = 0$ and $t = \pi / (2\wo)$
+          gives $\lambda_2 = 0$.
+    \item By the addition theorem,
+          $A\cos(\wo t + \varphi) = A\cos\varphi \cdot \cos(\wo t)
+          - A\sin\varphi \cdot \sin(\wo t)$, so its coordinates in the
+          basis $(\cos \wo t, \sin \wo t)$ of $W$ are
+          $(A\cos\varphi,\ -A\sin\varphi)$. Hence $W$ is a two-dimensional
+          space containing every sinusoid of frequency $\wo$, whatever its
+          amplitude and phase. Time shifts stay inside $W$, a first hint of
+          why harmonics suit LTI systems.
+  \end{enumerate}
+\end{solution}
+
 \end{document}
