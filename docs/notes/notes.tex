@@ -626,6 +626,72 @@ small rules that follow from the axioms.
   \end{proof}
 \end{example}
 
+Polynomials can be sorted by their degree, which produces a whole chain of
+subspaces, one inside the next.
+
+\begin{example}[A chain of subspaces]
+  \label{ex:chain}
+  For $n \in \N_0$ let
+  \[
+    \Poly_n(\R) \coloneqq \{ p \in \Poly(\R) \mid
+      p(x) = a_0 + a_1 x + \dots + a_n x^n,\ a_0, \dots, a_n \in \R \}
+  \]
+  be the polynomial functions of degree at most $n$. Then
+  \begin{equation}
+    \label{eq:chain}
+    \{\zv\} \subset \Poly_0(\R) \subset \Poly_1(\R) \subset \Poly_2(\R)
+    \subset \dots \subset \Poly(\R) \subset \Fun(\R),
+  \end{equation}
+  and every space in the chain is a linear subspace of $\Fun(\R)$, and of
+  every larger space in the chain.
+
+  \begin{proof}
+    \emph{Inclusions.} A polynomial of degree at most $n$ is one of degree at
+    most $n + 1$ (take $a_{n+1} = 0$); every polynomial lies in some
+    $\Poly_n(\R)$; and polynomials are functions. The zero function lies in
+    $\Poly_0(\R)$.
+
+    \emph{$\{\zv\}$ is a subspace} of any vector space $V$: \eqref{sub:zero}
+    is clear, $\zv + \zv = \zv$ by \eqref{ax:zero}, and
+    $\lambda \cdot \zv = \zv$, because $\lambda \cdot \zv
+    = \lambda \cdot (\zv + \zv) = \lambda \cdot \zv + \lambda \cdot \zv$ by
+    \eqref{ax:dist-vec}, and adding $-(\lambda \cdot \zv)$ to both sides
+    leaves $\zv = \lambda \cdot \zv$.
+
+    \emph{$\Poly_n(\R)$ is a subspace of $\Fun(\R)$}: as in
+    \cref{ex:polynomials}, the zero function is
+    $0 + 0x + \dots + 0x^n$; sums and scalar multiples are computed
+    coefficientwise, $\sum_{k=0}^{n} (a_k + b_k) x^k$ and
+    $\sum_{k=0}^{n} (\lambda a_k) x^k$, and so never raise the degree above $n$.
+
+    \emph{Subspace of every larger space.} If $U \subseteq W$ are both
+    subspaces of $V$, then $U$ is a subspace of $W$: conditions
+    \eqref{sub:zero}--\eqref{sub:smul} only involve elements of $U$ and the
+    operations, which are the same in $W$ and $V$.
+  \end{proof}
+
+  Reading the chain from left to right, the spaces grow:
+  \begin{center}
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      Space & Elements & Free parameters \\
+      \midrule
+      $\{\zv\}$ & the zero function & none \\
+      $\Poly_0(\R)$ & constant functions $x \mapsto a_0$ & $a_0$ \\
+      $\Poly_1(\R)$ & affine functions $x \mapsto a_0 + a_1 x$ (lines) & $a_0, a_1$ \\
+      $\Poly_2(\R)$ & $x \mapsto a_0 + a_1 x + a_2 x^2$ (parabolas) & $a_0, a_1, a_2$ \\
+      $\Poly_n(\R)$ & degree at most $n$ & $a_0, \dots, a_n$ \\
+      $\Poly(\R)$ & all polynomial functions & no fixed finite number \\
+      $\Fun(\R)$ & all functions $\R \to \R$ & no finite number \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  The number of free parameters, $0, 1, 2, 3, \dots$, and eventually
+  ``infinitely many'', is an intuitive measure of size. Making it precise is
+  the purpose of the next subsection, which leads to the notion of
+  \emph{dimension}.
+\end{example}
+
 Subspaces will appear repeatedly, for instance spaces of periodic or
 square-integrable functions inside $\Fun(\R)$, and the span of finitely many
 harmonics.

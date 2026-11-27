@@ -336,6 +336,32 @@
         Exercise in the notes: $\Poly_2(\R)$, degree $\le 2$.}
 \end{frame}
 
+\begin{frame}{A chain of subspaces}
+  \begin{example}[Polynomials sorted by degree]
+    $\Poly_n(\R) \coloneqq \{ p \in \Poly(\R) \mid
+      p(x) = a_0 + a_1 x + \dots + a_n x^n \}$ \quad (degree $\le n$)
+    \[
+      \renewcommand{\arraystretch}{1.4}
+      \begin{array}{*{13}{c}}
+        \{\zv\} & \subset & \Poly_0(\R) & \subset & \Poly_1(\R) & \subset
+          & \Poly_2(\R) & \subset & \cdots & \subset & \Poly(\R) & \subset
+          & \Fun(\R) \\
+        \scriptstyle\text{zero} && \scriptstyle\text{constants}
+          && \scriptstyle\text{lines} && \scriptstyle\text{parabolas}
+          &&&& \scriptstyle\text{polynomials} && \scriptstyle\text{functions} \\
+        \uncover<2->{0} && \uncover<2->{1} && \uncover<2->{2}
+          && \uncover<2->{3} && \uncover<2->{\cdots}
+          && \uncover<2->{\infty} && \uncover<2->{\infty}
+      \end{array}
+    \]
+    Each space is a linear subspace of every larger one.
+  \end{example}
+  \uncover<2->{%
+    Number of free parameters: $0, 1, 2, 3, \dots, \infty$.
+    \quad$\Rightarrow$ make precise: \alert{dimension}.}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 4}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 
