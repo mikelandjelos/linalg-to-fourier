@@ -456,6 +456,27 @@
   \note{Over $\R$, $\C^{2\times 3}$ has dimension 12: $E_{ij}$ and $\jj E_{ij}$.}
 \end{frame}
 
+\begin{frame}{Coordinates with respect to a basis}
+  \begin{definition}[Coordinates]
+    Let $\F = \R$ or $\C$, \ $\dim V = n < \infty$, and
+    $\mathcal{B} = (b_1, \dots, b_n)$ an ordered basis of $V$.
+    Every $v \in V$ has a \textbf{unique} representation
+    \ $v = \alpha_1 b_1 + \dots + \alpha_n b_n$.\\[0.3em]
+    $\alpha_1, \dots, \alpha_n$ are the \textbf{coordinates of $v$ with
+    respect to $\mathcal{B}$}; \
+    $[v]_{\mathcal{B}} \coloneqq (\alpha_1, \dots, \alpha_n)^{\mathsf{T}}
+    \in \F^n$.
+  \end{definition}
+  \pause
+  \begin{center}
+    $v \mapsto [v]_{\mathcal{B}}$ is a \alert{one-to-one correspondence}
+    \quad $V \;\longleftrightarrow\; \F^n$
+  \end{center}
+  {\small abstract vector (polynomial, matrix, signal) \;$\leftrightarrow$\;
+  list of $n$ numbers; \ uniqueness $=$ linear independence, \ order matters.}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 5}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 

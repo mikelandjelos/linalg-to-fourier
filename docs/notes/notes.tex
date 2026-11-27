@@ -1034,6 +1034,74 @@ $\dim \Poly_n(\R) = n + 1$.
   \]
 \end{remark}
 
+\subsection{Coordinates with respect to a basis}
+\label{sec:coordinates}
+
+Throughout this subsection and the next, $\F = \R$ or $\F = \C$, $V$ is an
+$\F$-vector space of finite dimension $\dim V = n < \infty$, and
+$\mathcal{B} = (b_1, \dots, b_n)$ is a fixed \emph{ordered} basis of $V$.
+
+By \cref{prop:unique-rep}, every $v \in V$ is a linear combination of the
+basis vectors in exactly one way. The coefficients of this representation
+deserve a name.
+
+\begin{definition}[Coordinates]
+  \label{def:coords-basis}
+  Let $v \in V$ and let
+  \[
+    v = \alpha_1 b_1 + \alpha_2 b_2 + \dots + \alpha_n b_n
+  \]
+  be its unique representation in the basis $\mathcal{B}$. The scalars
+  $\alpha_1, \dots, \alpha_n \in \F$ are called the \emph{coordinates of $v$
+  with respect to $\mathcal{B}$}, and
+  \[
+    [v]_{\mathcal{B}} \coloneqq
+    \begin{pmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{pmatrix} \in \F^n
+  \]
+  is the \emph{coordinate vector} of $v$ with respect to $\mathcal{B}$.
+\end{definition}
+
+\begin{remark}
+  This makes \cref{def:coordinates} from the motivation precise. Both
+  ingredients of the definition matter. \emph{Uniqueness} of the
+  representation is what makes ``the'' coordinates well defined; it is
+  exactly the linear independence of $\mathcal{B}$. The \emph{order} of the
+  basis matters too: listing the same basis vectors in a different order
+  permutes the coordinates. This is why we work with ordered bases
+  (tuples) rather than sets.
+\end{remark}
+
+Assigning to each vector its coordinate vector pairs up the elements of the
+abstract space $V$ with the elements of the concrete space $\F^n$ of columns.
+
+\begin{proposition}[One-to-one correspondence]
+  \label{prop:coord-bijection}
+  The map $V \to \F^n$, $v \mapsto [v]_{\mathcal{B}}$, is a bijection. Its
+  inverse sends a column to the corresponding linear combination of the
+  basis vectors:
+  \[
+    \begin{pmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{pmatrix}
+    \longmapsto \alpha_1 b_1 + \dots + \alpha_n b_n .
+  \]
+\end{proposition}
+
+\begin{proof}
+  \emph{Injective:} if $[v]_{\mathcal{B}} = [w]_{\mathcal{B}} =
+  (\alpha_1, \dots, \alpha_n)^{\mathsf{T}}$, then
+  $v = \sum_i \alpha_i b_i = w$.
+  \emph{Surjective:} given any $(\alpha_1, \dots, \alpha_n)^{\mathsf{T}} \in
+  \F^n$, the vector $v \coloneqq \sum_i \alpha_i b_i$ lies in $V$, and by
+  uniqueness of the representation $[v]_{\mathcal{B}} = (\alpha_1, \dots,
+  \alpha_n)^{\mathsf{T}}$. The same computation shows that the stated map
+  is the inverse.
+\end{proof}
+
+So, once a basis is fixed, every vector of an $n$-dimensional space,
+whether it is a polynomial, a matrix or a signal, is encoded faithfully by a
+list of $n$ numbers, and every such list encodes exactly one vector. The
+next subsection shows that this correspondence also respects the vector
+space operations.
+
 Exercises for this section: exercise sheet, Section~2.
 
 % ===========================================================================
