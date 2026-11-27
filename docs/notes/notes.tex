@@ -411,11 +411,110 @@ an inner product.
 
 \subsection{Examples}
 
-The following three examples follow \citet[Part~2]{tbsom_ala}. In each case
+The following examples follow \citet[Part~2]{tbsom_ala}. In each case
 we must specify the set, the field, and the two operations, and then check
 \eqref{ax:add-assoc}--\eqref{ax:dist-scal}. The pattern is always the same:
 the operations are defined \emph{componentwise}, and each rule reduces to the
-corresponding rule of arithmetic in the field.
+corresponding rule of arithmetic in the field. We start with the two
+simplest cases, the number line and the complex plane.
+
+
+\begin{example}[The number line]
+  \label{ex:real-line}
+  Let $V = \R$ and $\F = \R$, with vector addition the usual addition of
+  real numbers and scalar multiplication the usual product,
+  $\lambda \cdot v \coloneqq \lambda v$.
+  \emph{Claim:} $\R$ is an $\R$-vector space.
+
+  \begin{proof}
+    Both operations produce real numbers, and $\R \neq \emptyset$. Since
+    vectors and scalars are now the same kind of object and both operations
+    are the field operations of $\R$, every rule is literally one of the
+    field axioms of $\R$:
+    \eqref{ax:add-assoc}, \eqref{ax:add-comm} are associativity and
+    commutativity of $+$; \eqref{ax:zero} holds with $\zv = 0$;
+    \eqref{ax:neg} with $-v$ the usual negative;
+    \eqref{ax:smul-assoc} is associativity of multiplication;
+    \eqref{ax:one} says $1$ is the multiplicative identity; and
+    \eqref{ax:dist-vec}, \eqref{ax:dist-scal} are the distributive law
+    (on the left and on the right).
+  \end{proof}
+
+  Geometrically, a vector $v \in \R$ is an arrow from $0$ to $v$ on the
+  number line; addition places arrows head to tail and scaling stretches,
+  shrinks or (for $\lambda < 0$) flips them.
+  All vectors lie along a single direction: the number line is
+  \emph{one-dimensional}.
+
+  \begin{center}
+    \begin{tikzpicture}[>=Stealth, scale=0.9]
+      \draw[->] (-1.2,0) -- (5.2,0) node[right] {$\R$};
+      \foreach \x in {-1,0,...,5} \draw (\x,0.08) -- (\x,-0.08) node[below] {\small$\x$};
+      \draw[->, very thick, blue!60!black] (0,0.35) -- (2,0.35)
+        node[midway, above] {\small$v = 2$};
+      \draw[->, very thick, green!45!black] (2,0.35) -- (3.5,0.35)
+        node[midway, above] {\small$w = 1.5$};
+      \draw[->, thick, gray] (0,0.95) -- (3.5,0.95)
+        node[midway, above] {\small$v + w = 3.5$};
+    \end{tikzpicture}
+  \end{center}
+\end{example}
+
+\begin{example}[The complex numbers as a plane]
+  \label{ex:complex-plane}
+  Let $V = \C$ and $\F = \R$. Vector addition is the addition of complex
+  numbers, and a real scalar multiplies both parts:
+  \[
+    (a + \jj b) + (c + \jj d) \coloneqq (a + c) + \jj(b + d),
+    \qquad
+    \lambda \cdot (a + \jj b) \coloneqq \lambda a + \jj\, \lambda b
+    \qquad (\lambda \in \R).
+  \]
+  \emph{Claim:} $\C$ is an $\R$-vector space.
+
+  \begin{proof}
+    Both operations give complex numbers, and $\C \neq \emptyset$. The
+    scalar multiplication is just complex multiplication $\lambda z$
+    restricted to real $\lambda$, since $\lambda(a + \jj b) = \lambda a +
+    \jj \lambda b$. Hence every rule is an instance of a field axiom of
+    $\C$: \eqref{ax:add-assoc}--\eqref{ax:add-comm} are the axioms of
+    complex addition (with $\zv = 0 + \jj 0$ and $-(a + \jj b) = -a - \jj b$),
+    and \eqref{ax:smul-assoc}--\eqref{ax:dist-scal} are associativity,
+    the identity $1 \cdot z = z$ and distributivity of complex
+    multiplication, applied to the special case where the first factor is
+    real.
+  \end{proof}
+
+  Writing $a + \jj b \leftrightarrow (a, b)$, both operations act on the
+  real and imaginary parts separately, exactly as on vectors in $\R^2$:
+  $\C$ \emph{is} the plane; real scalars stretch an arrow
+  along its own direction. Every $z$ is
+  built from two independent directions, $1$ and $\jj$:
+  $z = a \cdot 1 + b \cdot \jj$. Over $\R$, the complex numbers form a
+  \emph{two-dimensional} vector space with coordinates $(a, b)$.
+
+  \begin{center}
+    \begin{tikzpicture}[>=Stealth, scale=0.9]
+      \draw[->] (-0.5,0) -- (3.6,0) node[right] {$\operatorname{Re}$};
+      \draw[->] (0,-0.5) -- (0,2.6) node[above] {$\operatorname{Im}$};
+      \draw[dashed, gray] (3,0) node[below] {\small$3$} -- (3,2)
+        -- (0,2) node[left] {\small$2$};
+      \draw[->, very thick, blue!60!black] (0,0) -- (3,2)
+        node[above right] {\small$z = 3 + 2\jj$};
+      \draw[->, thick, gray] (0,0) -- (1.5,1)
+        node[pos=0.5, below right, xshift=-2pt] {\small$\tfrac12 z$};
+    \end{tikzpicture}
+  \end{center}
+\end{example}
+
+\begin{remark}
+  Whether a set is a vector space, and how ``big'' it is, depends on the
+  chosen field. Every field is a vector space over itself (the proof of
+  \cref{ex:real-line} works verbatim), so $\C$ is also a $\C$-vector space.
+  Over $\C$ every $z$ is a single scalar times $1$, namely $z = z \cdot 1$,
+  so $\C$ is \emph{one}-dimensional over $\C$ but \emph{two}-dimensional
+  over $\R$. We make ``dimension'' precise once bases are defined.
+\end{remark}
 
 \begin{example}[Matrices]
   \label{ex:matrices}
