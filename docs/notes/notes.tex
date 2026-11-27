@@ -5,70 +5,7 @@
 % ---------------------------------------------------------------------------
 \documentclass[11pt,a4paper]{article}
 
-% ---- Encoding, fonts, layout ----------------------------------------------
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{parskip}
-
-% ---- Mathematics ----------------------------------------------------------
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage{amsthm,thmtools}
-\usepackage{bm}
-
-% ---- Figures, tables, plots -----------------------------------------------
-\usepackage{graphicx}
-\graphicspath{{../figures/}}
-\usepackage{booktabs}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage[most]{tcolorbox}
-
-% ---- References -----------------------------------------------------------
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage{url}
-\usepackage[colorlinks=true, linkcolor=blue!50!black,
-            citecolor=green!40!black, urlcolor=blue!60!black]{hyperref}
-\usepackage[capitalize,nameinlink]{cleveref}   % load after hyperref
-
-% ---- Shared notation ------------------------------------------------------
-\input{../shared/notation}
-
-% ---- Theorem-like environments --------------------------------------------
-% Numbered per section; all share one counter so references read naturally.
-\declaretheorem[style=plain, numberwithin=section]{theorem}
-\declaretheorem[style=plain, sibling=theorem]{proposition}
-\declaretheorem[style=plain, sibling=theorem]{lemma}
-\declaretheorem[style=plain, sibling=theorem]{corollary}
-\declaretheorem[style=definition, sibling=theorem]{definition}
-\declaretheorem[style=definition, sibling=theorem]{example}
-\declaretheorem[style=definition, sibling=theorem]{exercise}
-\declaretheorem[style=remark, sibling=theorem]{remark}
-\declaretheorem[style=remark, numbered=no, name=Solution]{solution}
-
-% ---- Colour coding: definitions green, examples blue ------------------------
-\colorlet{defcolor}{green!45!black}
-\colorlet{excolor}{blue!55!black}
-\tcbset{thmbox/.style={enhanced, breakable, parbox=false, boxrule=0.6pt, arc=2pt,
-  left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=10pt, after skip=10pt}}
-\tcolorboxenvironment{definition}{thmbox, colback=defcolor!5, colframe=defcolor}
-\tcolorboxenvironment{example}{thmbox, colback=excolor!5, colframe=excolor}
-
-% ---- Equation numbering ---------------------------------------------------
-\numberwithin{equation}{section}
-
-% ---- Metadata -------------------------------------------------------------
-\newcommand{\doctitle}{From Linear Algebra to Fourier Series}
-\newcommand{\docsubtitle}{Orthogonal projection, Fourier coordinates,\\
-  and the diagonal action of LTI systems}
-\newcommand{\docauthor}{Mihajlo Madić}
-\newcommand{\docdate}{December 2026}  % TODO: actual lecture date
+\input{../shared/article-preamble}
 
 \hypersetup{pdftitle={\doctitle}, pdfauthor={\docauthor}}
 
