@@ -11,7 +11,9 @@ and anchored in Oppenheim & Willsky, *Signals and Systems*, Chapter 3.
 | --- | --- |
 | `Fourier_Series_Preparation_Tracker.xlsx` | Study plan: timeline, tasks, resources, lecture run of show, readiness checklist |
 | `docs/slides/slides.tex` | Beamer presentation (metropolis theme, 16:9) |
-| `docs/notes/notes.tex` | Companion notes: definitions, proofs, examples, exercises |
+| `docs/notes/notes.tex` | Companion notes: definitions, proofs, examples |
+| `docs/exercises/exercises.tex` | Exercise sheet with solutions, one section per notes section (`\solutionsfalse` hides solutions) |
+| `docs/shared/article-preamble.tex` | Packages, environments and colour boxes shared by notes and exercises |
 | `docs/shared/notation.tex` | Notation macros shared by slides and notes |
 | `docs/shared/references.bib` | Bibliography (comments map entries to the tracker's resource IDs) |
 
@@ -21,9 +23,10 @@ Requires `pdflatex` and `bibtex`.
 
 ```sh
 cd docs
-make          # slides + notes
-make slides   # slides/slides.pdf
-make notes    # notes/notes.pdf
+make            # slides + notes + exercises
+make slides     # slides/slides.pdf
+make notes      # notes/notes.pdf
+make exercises  # exercises/exercises.pdf (builds notes first for cross-references)
 make clean    # remove auxiliary files
 ```
 
