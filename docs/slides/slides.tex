@@ -477,6 +477,68 @@
   \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 5}
 \end{frame}
 
+\begin{frame}{Abstract and concrete: the basis isomorphism}
+  \begin{center}
+    \begin{tikzpicture}[>=Stealth, font=\small, scale=0.85]
+      % abstract space
+      \draw[thick, fill=green!45!black!6, draw=green!45!black] (0,0) ellipse (1.5 and 1.8);
+      \node at (0,2.15) {$V$ \ (abstract)};
+      \fill (-0.55,0.95) circle (1.6pt) node[right] {$b_1$};
+      \fill (0.35,0.35) circle (1.6pt) node[right] {$b_2$};
+      \node at (-0.25,-0.3) {$\vdots$};
+      \fill (0.2,-1.0) circle (1.6pt) node[right] {$b_n$};
+      \node[gray] at (0,-2.15) {basis $\mathcal{B}$};
+      % concrete space
+      \begin{scope}[xshift=6cm]
+        \draw[thick, fill=blue!55!black!6, draw=blue!55!black] (0,0) ellipse (1.5 and 1.8);
+        \node at (0,2.15) {$\F^n$ \ (concrete)};
+        \fill (-0.55,0.95) circle (1.6pt) node[right] {$e_1$};
+        \fill (0.35,0.35) circle (1.6pt) node[right] {$e_2$};
+        \node at (-0.25,-0.3) {$\vdots$};
+        \fill (0.2,-1.0) circle (1.6pt) node[right] {$e_n$};
+        \node[gray] at (0,-2.15) {standard basis};
+      \end{scope}
+      % maps
+      \draw[->, very thick] (1.6,0.9) to[bend left=18]
+        node[above] {$\Phi_{\mathcal{B}}$} (4.4,0.9);
+      \draw[->, very thick] (4.4,-0.9) to[bend left=18]
+        node[below] {$\Phi_{\mathcal{B}}^{-1}$} (1.6,-0.9);
+    \end{tikzpicture}
+  \end{center}
+  \pause
+  \begin{definition}[Basis isomorphism]
+    $\Phi_{\mathcal{B}}\colon V \to \F^n$, \
+    $\Phi_{\mathcal{B}}(\alpha_1 b_1 + \dots + \alpha_n b_n) \coloneqq
+    (\alpha_1, \dots, \alpha_n)^{\mathsf{T}}$, \quad
+    $\Phi_{\mathcal{B}}^{-1}(\alpha) = \alpha_1 b_1 + \dots + \alpha_n b_n$.
+  \end{definition}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 5}
+\end{frame}
+
+\begin{frame}{The basis isomorphism is linear}
+  \begin{definition}[Linear map]
+    $f\colon V \to W$ is \textbf{linear} if for all $u, v \in V$, $\lambda \in \F$:
+    \begin{description}[(L2)]
+      \item[(L1)] $f(u + v) = f(u) + f(v)$ \hfill additivity
+      \item[(L2)] $f(\lambda \cdot v) = \lambda \cdot f(v)$ \hfill homogeneity
+    \end{description}
+    A bijective linear map is an \textbf{isomorphism}.
+  \end{definition}
+  \pause
+  \begin{theorem}
+    $\Phi_{\mathcal{B}}$ is an isomorphism $V \cong \F^n$, and
+    $\Phi_{\mathcal{B}}(b_i) = e_i$ \ (canonical unit vectors).
+  \end{theorem}
+  \pause
+  {\small Proof idea: $u + v = \sum_i (\alpha_i + \beta_i) b_i$ and
+  $\lambda u = \sum_i (\lambda\alpha_i) b_i$ are \emph{the} representations
+  (uniqueness), and $b_i = 0 \cdot b_1 + \dots + 1 \cdot b_i + \dots + 0 \cdot b_n$.}
+
+  \note{Every $n$-dimensional space is $\F^n$ in disguise, but the disguise
+        depends on $\mathcal{B}$. Fourier coefficients will be coordinates in
+        a well-chosen basis.}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 
