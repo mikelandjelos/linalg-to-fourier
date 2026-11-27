@@ -362,6 +362,68 @@
   \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 4}
 \end{frame}
 
+\begin{frame}{Linear combinations and span}
+  \begin{definition}[Linear combination]
+    $\lambda_1 v_1 + \dots + \lambda_k v_k$ \;with $v_i \in V$,
+    $\lambda_i \in \F$. \hfill{\small\color{gray}always \emph{finitely} many terms}
+  \end{definition}
+  \pause
+  \begin{definition}[Span]
+    $\spn(M) \coloneqq$ set of all linear combinations of elements of
+    $M \subseteq V$; \ $\spn(\emptyset) \coloneqq \{\zv\}$.\\
+    {\small\color{gray}It is the smallest linear subspace of $V$ containing $M$.}
+  \end{definition}
+  \pause
+  \begin{definition}[Generating set]
+    $M$ generates (spans) $V$ if $\spn(M) = V$.
+  \end{definition}
+  {\small e.g.\ $\Poly_2(\R) = \spn(x \mapsto 1,\ x \mapsto x,\ x \mapsto x^2)$;
+  \ but $(1,\, x,\, x^2,\, 1 + x)$ spans it too, wastefully.}
+
+  \note{Infinite sums need limits, i.e.\ a norm: this is exactly where
+        Fourier series will need more structure.}
+\end{frame}
+
+\begin{frame}{Linear independence and basis}
+  \begin{definition}[Linear independence]
+    $(v_1, \dots, v_k)$ is \textbf{linearly independent} if
+    \[
+      \lambda_1 v_1 + \dots + \lambda_k v_k = \zv
+      \;\implies\; \lambda_1 = \dots = \lambda_k = 0 .
+    \]
+    {\small\color{gray}An infinite set: if every finite subfamily is.}
+  \end{definition}
+  \pause
+  \begin{definition}[Basis]
+    $\mathcal{B}$ is a \textbf{basis} of $V$ if it is a linearly independent
+    generating set.
+  \end{definition}
+  \pause
+  \begin{center}
+    $\mathcal{B} = (b_1, \dots, b_n)$ basis
+    \;$\iff$\; every $v$ is $v = c_1 b_1 + \dots + c_n b_n$ with
+    \alert{unique} $c_i$\\[0.3em]
+    $\Rightarrow$ coordinates $[v]_{\mathcal{B}} = (c_1, \dots, c_n)$
+    are well defined.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Dimension}
+  \begin{theorem}
+    If $V$ is spanned by $n$ vectors, every linearly independent family in
+    $V$ has at most $n$ vectors.\\
+    $\Rightarrow$ all bases of $V$ have the same length.
+  \end{theorem}
+  \pause
+  \begin{definition}[Dimension]
+    $\dim V \coloneqq$ number of elements of a basis of $V$;
+    \ $\dim V \coloneqq \infty$ if no finite basis exists.
+    \quad $\dim \{\zv\} = 0$.
+  \end{definition}
+  {\small Depends on the field: $\dim_{\R} \C = 2$, \ $\dim_{\C} \C = 1$.}
+  \source{Axler, \emph{Linear Algebra Done Right}, \S\S2A--2B}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 

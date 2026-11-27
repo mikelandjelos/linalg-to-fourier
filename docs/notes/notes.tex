@@ -333,7 +333,9 @@ simplest cases, the number line and the complex plane.
   number line; addition places arrows head to tail and scaling stretches,
   shrinks or (for $\lambda < 0$) flips them.
   All vectors lie along a single direction: the number line is
-  \emph{one-dimensional}.
+  \emph{one-dimensional}. (Dimension is defined precisely in
+  \cref{sec:dimension}; until then, read it as the number of independent
+  directions.)
 
   \begin{center}
     \begin{tikzpicture}[>=Stealth, scale=0.9]
@@ -402,7 +404,7 @@ simplest cases, the number line and the complex plane.
   \cref{ex:real-line} works verbatim), so $\C$ is also a $\C$-vector space.
   Over $\C$ every $z$ is a single scalar times $1$, namely $z = z \cdot 1$,
   so $\C$ is \emph{one}-dimensional over $\C$ but \emph{two}-dimensional
-  over $\R$. We make ``dimension'' precise once bases are defined.
+  over $\R$. Both claims are proved in \cref{sec:dimension}.
 \end{remark}
 
 \begin{example}[Matrices]
@@ -695,6 +697,204 @@ subspaces, one inside the next.
 Subspaces will appear repeatedly, for instance spaces of periodic or
 square-integrable functions inside $\Fun(\R)$, and the span of finitely many
 harmonics.
+
+\subsection{Span, linear independence and bases}
+\label{sec:span-basis}
+
+Every element of $\Poly_2(\R)$ is assembled from just three functions,
+$x \mapsto 1$, $x \mapsto x$ and $x \mapsto x^2$, using only the two
+vector-space operations. This subsection makes ``assembled from'' precise.
+For brevity we write $m_k$ for the monomial function $x \mapsto x^k$.
+
+\begin{definition}[Linear combination]
+  \label{def:lincomb}
+  Let $V$ be an $\F$-vector space, $v_1, \dots, v_k \in V$ and
+  $\lambda_1, \dots, \lambda_k \in \F$. The vector
+  \[
+    \lambda_1 v_1 + \lambda_2 v_2 + \dots + \lambda_k v_k
+    = \sum_{i=1}^{k} \lambda_i v_i
+  \]
+  is called a \emph{linear combination} of $v_1, \dots, v_k$, with
+  \emph{coefficients} $\lambda_1, \dots, \lambda_k$.
+\end{definition}
+
+\begin{remark}
+  \label{rem:finite-sums}
+  A linear combination always has \emph{finitely} many terms: the axioms
+  only let us add two vectors at a time, so any finite sum makes sense, but
+  an infinite sum $\sum_{i=1}^{\infty} \lambda_i v_i$ requires a notion of
+  limit, which a bare vector space does not have. This restriction becomes
+  essential for Fourier series, which are infinite sums of harmonics; there
+  the limit is supplied by a norm.
+\end{remark}
+
+\begin{definition}[Span]
+  \label{def:span}
+  Let $M \subseteq V$. The \emph{span} of $M$ is the set of all linear
+  combinations of finitely many elements of $M$,
+  \[
+    \spn(M) \coloneqq \Bigl\{ \sum_{i=1}^{k} \lambda_i v_i \Bigm|
+      k \in \N,\ v_1, \dots, v_k \in M,\ \lambda_1, \dots, \lambda_k \in \F
+    \Bigr\},
+  \]
+  with the convention $\spn(\emptyset) \coloneqq \{\zv\}$. For a finite
+  family we also write $\spn(v_1, \dots, v_k)$.
+\end{definition}
+
+\begin{proposition}
+  \label{prop:span-subspace}
+  $\spn(M)$ is a linear subspace of $V$ containing $M$. It is the smallest
+  such subspace: if $U$ is a subspace of $V$ with $M \subseteq U$, then
+  $\spn(M) \subseteq U$.
+\end{proposition}
+
+\begin{proof}
+  For $M = \emptyset$ this is the statement that $\{\zv\}$ is a subspace
+  (\cref{ex:chain}), contained in every subspace by \eqref{sub:zero}. Let
+  $M \neq \emptyset$. Each $v \in M$ equals $1 \cdot v$ by \eqref{ax:one},
+  so $M \subseteq \spn(M)$.
+  \eqref{sub:zero}: for any $v \in M$, $\zv = 0 \cdot v \in \spn(M)$ by
+  \cref{lem:zero-times}.
+  \eqref{sub:add}: the sum of two linear combinations of elements of $M$ is
+  again one (concatenate the two sums).
+  \eqref{sub:smul}: $\lambda \sum_i \lambda_i v_i = \sum_i (\lambda\lambda_i)
+  v_i$ by \eqref{ax:dist-vec} and \eqref{ax:smul-assoc}.
+  Finally, a subspace $U \supseteq M$ is closed under both operations, so it
+  contains every linear combination of elements of $M$.
+\end{proof}
+
+\begin{definition}[Generating set]
+  \label{def:generating}
+  A subset $M \subseteq V$ is a \emph{generating set} of $V$ (``$M$ spans
+  $V$'') if $\spn(M) = V$. The space $V$ is \emph{finitely generated} if it
+  has a finite generating set.
+\end{definition}
+
+For example, $\Poly_2(\R) = \spn(m_0, m_1, m_2)$ by the very definition of
+$\Poly_2(\R)$, and $\Poly(\R) = \spn\{m_0, m_1, m_2, \dots\}$, since every
+polynomial is a \emph{finite} linear combination of monomials. A generating
+set may be wasteful, however: $(m_0, m_1, m_2, m_0 + m_1)$ also spans
+$\Poly_2(\R)$, but its last element adds nothing new. Ruling this out is the
+job of linear independence.
+
+\begin{definition}[Linear independence]
+  \label{def:linindep}
+  A finite family $(v_1, \dots, v_k)$ in $V$ is \emph{linearly independent}
+  if the zero vector can be written as a linear combination of
+  $v_1, \dots, v_k$ only in the trivial way:
+  \[
+    \lambda_1 v_1 + \dots + \lambda_k v_k = \zv
+    \quad\implies\quad
+    \lambda_1 = \dots = \lambda_k = 0 .
+  \]
+  Otherwise it is \emph{linearly dependent}. An arbitrary (possibly
+  infinite) subset $M \subseteq V$ is linearly independent if every finite
+  family of distinct elements of $M$ is. The empty family is linearly
+  independent.
+\end{definition}
+
+\begin{remark}
+  For $k \ge 2$, a family is linearly dependent if and only if one of its
+  vectors is a linear combination of the others (exercise sheet). In the
+  example above, $m_0 + m_1 = 1 \cdot m_0 + 1 \cdot m_1$, so
+  $1 \cdot m_0 + 1 \cdot m_1 + 0 \cdot m_2 - 1 \cdot (m_0 + m_1) = \zv$ is a
+  non-trivial representation of $\zv$.
+\end{remark}
+
+\begin{definition}[Basis]
+  \label{def:basis}
+  A family $\mathcal{B} = (b_1, \dots, b_n)$, or more generally a subset
+  $\mathcal{B} \subseteq V$, is a \emph{basis} of $V$ if it is
+  \begin{enumerate}[label=(\roman*)]
+    \item a generating set of $V$, and
+    \item linearly independent.
+  \end{enumerate}
+  A basis written as a tuple, with a fixed order, is an \emph{ordered basis}.
+\end{definition}
+
+A basis is thus a generating set with nothing wasted. The following
+proposition is the reason bases matter: they give every vector unique
+coordinates, which justifies \cref{def:coordinates} from the motivation.
+
+\begin{proposition}[Unique representation]
+  \label{prop:unique-rep}
+  A family $\mathcal{B} = (b_1, \dots, b_n)$ in $V$ is a basis if and only
+  if every $v \in V$ can be written as
+  \[
+    v = c_1 b_1 + \dots + c_n b_n
+  \]
+  with coefficients $c_1, \dots, c_n \in \F$ that are \emph{uniquely}
+  determined by $v$.
+\end{proposition}
+
+\begin{proof}
+  ($\Rightarrow$) Since $\mathcal{B}$ spans $V$, a representation exists.
+  If $v = \sum_i c_i b_i = \sum_i c_i' b_i$, subtracting gives
+  $\sum_i (c_i - c_i') b_i = \zv$, and linear independence forces
+  $c_i = c_i'$ for all $i$.
+  ($\Leftarrow$) Existence for every $v$ means $\mathcal{B}$ spans $V$. The
+  zero vector has the representation $\zv = \sum_i 0 \cdot b_i$; by
+  uniqueness this is the only one, which is exactly linear independence.
+\end{proof}
+
+\subsection{Dimension}
+\label{sec:dimension}
+
+A vector space has many bases; for instance, $(m_0, m_1, m_2)$ and
+$(m_0, m_0 + m_1, m_2)$ are both bases of $\Poly_2(\R)$. What they share is
+their length. This rests on the following fundamental result, which we
+state without proof.
+
+\begin{theorem}[{\citet[\S2A--2B]{axler2024ladr}}]
+  \label{thm:steinitz}
+  Let $V$ be finitely generated.
+  \begin{enumerate}[label=(\alph*)]
+    \item If $V$ is spanned by $n$ vectors, then every linearly independent
+          family in $V$ has at most $n$ vectors.
+    \item Every finite generating set of $V$ contains a basis of $V$; in
+          particular, $V$ has a finite basis.
+  \end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+  \label{cor:same-length}
+  All bases of a finitely generated vector space have the same number of
+  elements.
+\end{corollary}
+
+\begin{proof}
+  Let $\mathcal{B}$ and $\mathcal{B}'$ be bases with $n$ and $n'$ elements
+  (both finite: an infinite linearly independent set would contain
+  independent families of every length, contradicting
+  \cref{thm:steinitz}(a)). $\mathcal{B}$ spans $V$ and $\mathcal{B}'$ is
+  linearly independent, so $n' \le n$; exchanging the roles gives
+  $n \le n'$.
+\end{proof}
+
+\begin{definition}[Dimension]
+  \label{def:dimension}
+  Let $V$ be an $\F$-vector space. If $V$ is finitely generated, its
+  \emph{dimension} $\dim V$ is the number of elements of any basis of $V$
+  (well defined by \cref{cor:same-length}). Otherwise we write
+  $\dim V = \infty$ and call $V$ \emph{infinite-dimensional}.
+  In particular $\dim \{\zv\} = 0$, with the empty basis.
+\end{definition}
+
+\begin{corollary}
+  \label{cor:infinite-dim}
+  If $V$ contains a linearly independent family of $n$ vectors for every
+  $n \in \N$, then $\dim V = \infty$.
+\end{corollary}
+
+\begin{proof}
+  If $V$ were finitely generated, say by $d$ vectors, then by
+  \cref{thm:steinitz}(a) no linearly independent family could have $d + 1$
+  vectors.
+\end{proof}
+
+When the field matters we write $\dim_{\F} V$; the remark after
+\cref{ex:complex-plane} anticipated that $\dim_{\R} \C = 2$ while
+$\dim_{\C} \C = 1$.
 
 Exercises for this section: exercise sheet, Section~2.
 
