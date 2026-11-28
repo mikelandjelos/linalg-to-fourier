@@ -376,4 +376,241 @@ Sections follow the lecture notes. References of the form
   \end{enumerate}
 \end{solution}
 
+\subsection{Change of basis and the transformation matrix}
+
+\begin{exercise}[Transformation matrices for Exercise~\ref{exc:basis-p2}]
+  \label{exc:tm-p2}
+  In $\Poly_2(\R)$ let $\mathcal{M} = (1, x, x^2)$ and
+  $\mathcal{B}' = (1 + x,\ 1 - x,\ x^2)$.
+  \begin{enumerate}
+    \item Write down $T_{\mathcal{M} \leftarrow \mathcal{B}'}$. Why does
+          this need no computation?
+    \item Compute $T_{\mathcal{B}' \leftarrow \mathcal{M}}$ and use it to
+          find $[p]_{\mathcal{B}'}$ for $p(x) = 3 + 2x + x^2$. Compare with
+          Exercise~\ref{exc:basis-p2}.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item Column $i$ holds the monomial coefficients of the $i$-th vector
+          of $\mathcal{B}'$, and these can be read off directly:
+          \[
+            T_{\mathcal{M} \leftarrow \mathcal{B}'} =
+            \begin{pmatrix} 1 & 1 & 0 \\ 1 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+          \]
+    \item Either invert the matrix from (a), or write the monomials in
+          $\mathcal{B}'$: $1 = \tfrac12(1 + x) + \tfrac12(1 - x)$,
+          $x = \tfrac12(1 + x) - \tfrac12(1 - x)$, $x^2 = x^2$. Either way
+          \[
+            T_{\mathcal{B}' \leftarrow \mathcal{M}} =
+            \begin{pmatrix} \tfrac12 & \tfrac12 & 0 \\ \tfrac12 & -\tfrac12 & 0 \\ 0 & 0 & 1 \end{pmatrix},
+            \qquad
+            T_{\mathcal{B}' \leftarrow \mathcal{M}}
+            \begin{pmatrix} 3 \\ 2 \\ 1 \end{pmatrix}
+            = \begin{pmatrix} \tfrac52 \\ \tfrac12 \\ 1 \end{pmatrix},
+          \]
+          the coordinates found in Exercise~\ref{exc:basis-p2}. The linear
+          system solved there is now packaged once and for all into a
+          matrix.
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Chaining changes of basis]
+  \label{exc:tm-chain}
+  Let $\mathcal{B}$, $\mathcal{C}$, $\mathcal{D}$ be ordered bases of an
+  $n$-dimensional space $V$.
+  \begin{enumerate}
+    \item Show that
+          $T_{\mathcal{D} \leftarrow \mathcal{B}} =
+          T_{\mathcal{D} \leftarrow \mathcal{C}}\,
+          T_{\mathcal{C} \leftarrow \mathcal{B}}$ and
+          $T_{\mathcal{B} \leftarrow \mathcal{B}} = I_n$.
+    \item Let $V = \F^n$ and let $B$ and $C$ denote the matrices with the
+          vectors of $\mathcal{B}$ and $\mathcal{C}$ as columns. Show that
+          $T_{\mathcal{C} \leftarrow \mathcal{B}} = C^{-1} B$.
+    \item In $\R^2$ let $\mathcal{B} = \bigl((1, 1)^{\mathsf{T}},
+          (1, -1)^{\mathsf{T}}\bigr)$ and $\mathcal{C} =
+          \bigl((1, 0)^{\mathsf{T}}, (1, 1)^{\mathsf{T}}\bigr)$. Compute
+          $T_{\mathcal{C} \leftarrow \mathcal{B}}$ and check its columns
+          directly.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item For every $v \in V$,
+          $T_{\mathcal{D} \leftarrow \mathcal{C}}
+          T_{\mathcal{C} \leftarrow \mathcal{B}} [v]_{\mathcal{B}}
+          = T_{\mathcal{D} \leftarrow \mathcal{C}} [v]_{\mathcal{C}}
+          = [v]_{\mathcal{D}}
+          = T_{\mathcal{D} \leftarrow \mathcal{B}} [v]_{\mathcal{B}}$
+          (\notesref{Theorem}{thm:transformation-matrix}). Every
+          $x \in \F^n$ is $[v]_{\mathcal{B}}$ for some $v$
+          (\notesref{Proposition}{prop:coord-bijection}); taking
+          $x = e_j$ shows that the $j$-th columns of the two matrices agree.
+          The columns of $T_{\mathcal{B} \leftarrow \mathcal{B}}$ are
+          $\Phi_{\mathcal{B}}(b_i) = e_i$, so it is $I_n$. In the diagram
+          language: going $\mathcal{B} \to \mathcal{C} \to \mathcal{D}$
+          through $V$ twice is the same as going $\mathcal{B} \to
+          \mathcal{D}$ once.
+    \item By \notesref{Remark}{rem:transformation-matrix}(i),
+          $T_{\mathcal{E} \leftarrow \mathcal{B}} = B$ and
+          $T_{\mathcal{E} \leftarrow \mathcal{C}} = C$, so by
+          \notesref{Corollary}{cor:transformation-inverse}
+          $T_{\mathcal{C} \leftarrow \mathcal{E}} = C^{-1}$. By (a),
+          $T_{\mathcal{C} \leftarrow \mathcal{B}} =
+          T_{\mathcal{C} \leftarrow \mathcal{E}}
+          T_{\mathcal{E} \leftarrow \mathcal{B}} = C^{-1} B$:
+          translate to standard coordinates, then out of them.
+    \item $C = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$,
+          $C^{-1} = \bigl(\begin{smallmatrix} 1 & -1 \\ 0 & 1 \end{smallmatrix}\bigr)$, and
+          \[
+            T_{\mathcal{C} \leftarrow \mathcal{B}} =
+            \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}
+            \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+            = \begin{pmatrix} 0 & 2 \\ 1 & -1 \end{pmatrix}.
+          \]
+          Check: $b_1 = (1, 1)^{\mathsf{T}} = 0 \cdot c_1 + 1 \cdot c_2$ and
+          $b_2 = (1, -1)^{\mathsf{T}} = 2 c_1 - c_2$.
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Rotated basis: the inverse is the transpose]
+  \label{exc:tm-rotation}
+  For $\theta \in \R$ let $\mathcal{B}_\theta = (b_1, b_2)$ with
+  $b_1 = (\cos\theta, \sin\theta)^{\mathsf{T}}$ and
+  $b_2 = (-\sin\theta, \cos\theta)^{\mathsf{T}}$, the standard basis of
+  $\R^2$ rotated by $\theta$.
+  \begin{enumerate}
+    \item Write down $R_\theta \coloneqq T_{\mathcal{E} \leftarrow \mathcal{B}_\theta}$.
+    \item Show that $R_\theta^{\mathsf{T}} R_\theta = I_2$, and conclude
+          $T_{\mathcal{B}_\theta \leftarrow \mathcal{E}} = R_\theta^{\mathsf{T}}$.
+    \item Show that the coordinates of $x \in \R^2$ are
+          $[x]_{\mathcal{B}_\theta} = (b_1^{\mathsf{T}} x,\ b_2^{\mathsf{T}} x)^{\mathsf{T}}$,
+          and compute them for $x = (1, 0)^{\mathsf{T}}$ and $\theta = \pi/4$.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item $R_\theta = (b_1 \mid b_2) =
+          \bigl(\begin{smallmatrix} \cos\theta & -\sin\theta \\
+          \sin\theta & \cos\theta \end{smallmatrix}\bigr)$, the rotation
+          matrix.
+    \item The entries of $R_\theta^{\mathsf{T}} R_\theta$ are
+          $b_i^{\mathsf{T}} b_k$: $b_1^{\mathsf{T}} b_1 = b_2^{\mathsf{T}} b_2
+          = \cos^2\theta + \sin^2\theta = 1$ and $b_1^{\mathsf{T}} b_2 =
+          -\cos\theta\sin\theta + \sin\theta\cos\theta = 0$, so
+          $R_\theta^{\mathsf{T}} R_\theta = I_2$. The same computation with
+          the rows of $R_\theta$ gives $R_\theta R_\theta^{\mathsf{T}} = I_2$.
+          Hence $R_\theta^{-1} = R_\theta^{\mathsf{T}}$, and
+          $T_{\mathcal{B}_\theta \leftarrow \mathcal{E}} = R_\theta^{-1}
+          = R_\theta^{\mathsf{T}}$ by
+          \notesref{Corollary}{cor:transformation-inverse}.
+    \item $[x]_{\mathcal{B}_\theta} = R_\theta^{\mathsf{T}} x$, whose rows
+          are $b_1^{\mathsf{T}}$ and $b_2^{\mathsf{T}}$. For
+          $x = e_1$ and $\theta = \pi/4$:
+          $[e_1]_{\mathcal{B}_\theta} = (\tfrac{1}{\sqrt2}, -\tfrac{1}{\sqrt2})^{\mathsf{T}}$;
+          indeed $\tfrac{1}{\sqrt2}(b_1 - b_2) = \tfrac12(1 + 1, 1 - 1)^{\mathsf{T}} = e_1$.
+          No system had to be solved: for a basis of mutually orthogonal
+          unit vectors, each coordinate is a dot product with one basis
+          vector. This is the mechanism behind Fourier coefficients.
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Real and complex form of a sinusoid]
+  \label{exc:tm-sinusoid}
+  Consider complex-valued functions of $t \in \R$ and complex scalars. Take
+  for granted that both $\mathcal{S} = (\cos t, \sin t)$ and
+  $\mathcal{X} = (\e^{\jj t}, \e^{-\jj t})$ are bases of the same
+  two-dimensional space $W_{\C}$ (\notesref{Example}{ex:coords-sinusoids}).
+  \begin{enumerate}
+    \item Using Euler's formula, compute $T_{\mathcal{S} \leftarrow \mathcal{X}}$
+          and $T_{\mathcal{X} \leftarrow \mathcal{S}}$, and verify that their
+          product is $I_2$.
+    \item For $f(t) = 2\cos(t - \pi/3)$, $[f]_{\mathcal{S}} = (1, \sqrt3)^{\mathsf{T}}$.
+          Compute $[f]_{\mathcal{X}}$ with a matrix multiplication.
+    \item Show that for a \emph{real} sinusoid with
+          $[f]_{\mathcal{S}} = (a, b)^{\mathsf{T}}$, $a, b \in \R$, the two
+          $\mathcal{X}$-coordinates are complex conjugates of each other.
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item $\e^{\pm \jj t} = \cos t \pm \jj \sin t$ gives the columns
+          $(1, \jj)^{\mathsf{T}}$ and $(1, -\jj)^{\mathsf{T}}$;
+          $\cos t = \tfrac12 \e^{\jj t} + \tfrac12 \e^{-\jj t}$ and
+          $\sin t = \tfrac{1}{2\jj}\e^{\jj t} - \tfrac{1}{2\jj}\e^{-\jj t}
+          = -\tfrac{\jj}{2}\e^{\jj t} + \tfrac{\jj}{2}\e^{-\jj t}$ give the
+          other two:
+          \[
+            T_{\mathcal{S} \leftarrow \mathcal{X}} =
+            \begin{pmatrix} 1 & 1 \\ \jj & -\jj \end{pmatrix},
+            \qquad
+            T_{\mathcal{X} \leftarrow \mathcal{S}} =
+            \frac12 \begin{pmatrix} 1 & -\jj \\ 1 & \jj \end{pmatrix}.
+          \]
+          Product: $\tfrac12 \bigl(\begin{smallmatrix} 1 + 1 & -\jj + \jj \\
+          \jj - \jj & -\jj^2 - \jj^2 \end{smallmatrix}\bigr) = I_2$.
+    \item $[f]_{\mathcal{X}} = \tfrac12 (1 - \jj\sqrt3,\ 1 + \jj\sqrt3)^{\mathsf{T}}
+          = (\e^{-\jj\pi/3},\ \e^{\jj\pi/3})^{\mathsf{T}}$, as in
+          \notesref{Example}{ex:coords-sinusoids}.
+    \item $[f]_{\mathcal{X}} = \tfrac12 (a - \jj b,\ a + \jj b)^{\mathsf{T}}$,
+          and $a + \jj b = \overline{a - \jj b}$ for real $a, b$. This is the
+          symmetry $a_{-k} = \overline{a_k}$ of the Fourier coefficients of
+          a real signal.
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Derivatives from samples]
+  \label{exc:tm-differences}
+  In $\Poly_2(\R)$ let $\mathcal{L}$ be the Lagrange basis for the nodes
+  $-1, 0, 1$, so that $[p]_{\mathcal{L}} = (p(-1), p(0), p(1))^{\mathsf{T}}$
+  (as in \notesref{Example}{ex:coords-lagrange}).
+  \begin{enumerate}
+    \item Write down the Vandermonde matrix $T_{\mathcal{L} \leftarrow \mathcal{M}}$.
+    \item Compute $T_{\mathcal{M} \leftarrow \mathcal{L}}$ by expanding the
+          Lagrange polynomials, and check that it inverts the matrix from (a).
+    \item Read off from $T_{\mathcal{M} \leftarrow \mathcal{L}}$ formulas for
+          $p'(0)$ and $p''(0)$ in terms of the samples. What are these
+          formulas called?
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item Column $j$ holds the samples of $x^j$ at $-1, 0, 1$:
+          \[
+            T_{\mathcal{L} \leftarrow \mathcal{M}} =
+            \begin{pmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \end{pmatrix}.
+          \]
+    \item $\ell_{-1}(x) = \tfrac12 x(x - 1) = -\tfrac12 x + \tfrac12 x^2$,
+          $\ell_0(x) = 1 - x^2$, $\ell_1(x) = \tfrac12 x(x + 1) = \tfrac12 x
+          + \tfrac12 x^2$, so
+          \[
+            T_{\mathcal{M} \leftarrow \mathcal{L}} =
+            \begin{pmatrix} 0 & 1 & 0 \\ -\tfrac12 & 0 & \tfrac12 \\
+            \tfrac12 & -1 & \tfrac12 \end{pmatrix}.
+          \]
+          Multiplying row $k$ of the Vandermonde matrix with the columns
+          gives $1$ on the diagonal and $0$ elsewhere, e.g.\
+          $(1, -1, 1) \cdot (0, -\tfrac12, \tfrac12) = 1$ and
+          $(1, -1, 1) \cdot (1, 0, -1) = 0$.
+    \item For $p = a_0 + a_1 x + a_2 x^2$ we have $p'(0) = a_1$ and
+          $p''(0) = 2a_2$. Rows $2$ and $3$ of $T_{\mathcal{M} \leftarrow
+          \mathcal{L}}$ give
+          \[
+            p'(0) = \frac{p(1) - p(-1)}{2}, \qquad
+            p''(0) = p(-1) - 2p(0) + p(1).
+          \]
+          These are the \emph{central difference} formulas for the first and
+          second derivative, exact for quadratics. Derivatives, i.e.\
+          information about the coefficients, are linear combinations of
+          samples. Such fixed weightings of neighbouring samples are FIR
+          filters, the LTI systems of the later sections.
+  \end{enumerate}
+\end{solution}
+
 \end{document}
