@@ -646,6 +646,74 @@
   $\mathcal{B}$, $(3,1) \mapsto (2,1)$.}
 \end{frame}
 
+\begin{frame}{From $f$ to a matrix}
+  What happens if we put $e_1$ into $f$? \quad
+  $f(e_1) = \Phi_{\mathcal{C}}\bigl(\Phi_{\mathcal{B}}^{-1}(e_1)\bigr)
+          = \Phi_{\mathcal{C}}(b_1)$
+  \pause\\[0.4em]
+  $f$ linear \ $\Rightarrow$ \
+  $f(x) = x_1\, \Phi_{\mathcal{C}}(b_1) + \dots + x_n\, \Phi_{\mathcal{C}}(b_n)$
+  \ $=$ \alert{matrix} $\times\ x$
+  \pause
+  \begin{definition}[Transformation / transition matrix]
+    \[
+      T_{\mathcal{C} \leftarrow \mathcal{B}} \coloneqq
+      \begin{pmatrix}
+        \vert & \vert & & \vert \\
+        \Phi_{\mathcal{C}}(b_1) & \Phi_{\mathcal{C}}(b_2) & \cdots & \Phi_{\mathcal{C}}(b_n) \\
+        \vert & \vert & & \vert
+      \end{pmatrix} \in \F^{n \times n}
+    \]
+    column $i$ $=$ old basis vector $b_i$ written in the new basis $\mathcal{C}$
+  \end{definition}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 7}
+
+  \note{$\Phi_{\mathcal{B}}^{-1}(e_1) = b_1$ by the basis isomorphism theorem.
+  Column view of the matrix--vector product: $Ax = \sum_j x_j a_j$, so
+  $Ae_j = a_j$.}
+\end{frame}
+
+\begin{frame}{Change of basis is a matrix multiplication}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[>=Stealth, font=\small]
+        \node[green!45!black] (v) at (0,1.8) {$v \in V$};
+        \node (b) at (-1.9,0) {$[v]_{\mathcal{B}}$};
+        \node (c) at (1.9,0) {$[v]_{\mathcal{C}}$};
+        \draw[->, thick] (v) -- node[above left] {$\Phi_{\mathcal{B}}$} (b);
+        \draw[->, thick] (v) -- node[above right] {$\Phi_{\mathcal{C}}$} (c);
+        \draw[->, very thick, green!45!black] (b) -- node[below] {$f$} (c);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{theorem}
+        \[
+          f(x) = T_{\mathcal{C} \leftarrow \mathcal{B}}\, x, \qquad
+          \boxed{[v]_{\mathcal{C}} = T_{\mathcal{C} \leftarrow \mathcal{B}}\, [v]_{\mathcal{B}}}
+        \]
+      \end{theorem}
+    \end{column}
+  \end{columns}
+  \pause
+  \vspace{0.5em}
+  \begin{block}{Fact}
+    \centering
+    $\bigl(T_{\mathcal{C} \leftarrow \mathcal{B}}\bigr)^{-1}
+    = T_{\mathcal{B} \leftarrow \mathcal{C}}$
+    \qquad {\small since $f^{-1} = \Phi_{\mathcal{B}} \circ \Phi_{\mathcal{C}}^{-1}$}
+  \end{block}
+  \pause
+  {\small $\mathcal{C} = \mathcal{E}$ standard: $T_{\mathcal{E} \leftarrow \mathcal{B}}
+  = (b_1 \mid \dots \mid b_n)$ is free; the other way costs an inverse
+  \ $\to$ \alert{orthonormal bases}: inverse $=$ conjugate transpose.}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 7}
+
+  \note{Read the subscript right to left, like the product: input in
+  $\mathcal{B}$, output in $\mathcal{C}$. Matrix product $(AM)x = A(Mx)$
+  is composition, so $T_{\mathcal{B}\leftarrow\mathcal{C}} T_{\mathcal{C}\leftarrow\mathcal{B}} = I_n$.}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 
