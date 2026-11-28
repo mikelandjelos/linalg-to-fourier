@@ -1433,6 +1433,154 @@ following theorem.
   such coordinates.
 \end{remark}
 
+\subsection{Change of basis}
+\label{sec:change-basis}
+
+By \cref{rem:basis-iso}, the coordinates of a vector depend on the basis.
+\Cref{ex:coords-r2} gave the same $v \in \R^2$ the coordinates $(3, 1)$ in
+one basis and $(2, 1)$ in another, and \cref{ex:coords-poly-order,ex:coords-lagrange}
+described the same polynomial by coefficients and by samples. We now ask how
+two such coordinate vectors are related, following
+\citet[Part~7]{tbsom_ala}.
+
+Let $\mathcal{B} = (b_1, \dots, b_n)$ and $\mathcal{C} = (c_1, \dots, c_n)$
+be two ordered bases of $V$ (with the same $n$, by \cref{cor:same-length}).
+Each gives a basis isomorphism into $\F^n$, and together they form the
+diagram in \cref{fig:change-basis}. There is no arrow from the left copy of
+$\F^n$ to the right one yet, but there is a path: go \emph{up} to $V$ with
+$\Phi_{\mathcal{B}}^{-1}$, then \emph{down} with $\Phi_{\mathcal{C}}$.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small]
+    \node[circle, draw=defcolor, thick, fill=defcolor!6, minimum size=1.1cm]
+      at (0,3) {$V$};
+    \node[excolor] at (-3.3,0) {$\F^n$};
+    \node[excolor] at (3.3,0) {$\F^n$};
+    \node[gray] at (-3.3,-0.5) {coordinates in $\mathcal{B}$};
+    \node[gray] at (3.3,-0.5) {coordinates in $\mathcal{C}$};
+    % B side
+    \draw[->, thick] (-0.75,2.45) -- node[above left] {$\Phi_{\mathcal{B}}$} (-2.95,0.4);
+    \draw[->, thick, gray] (-2.6,0.25) -- node[below right] {$\Phi_{\mathcal{B}}^{-1}$} (-0.4,2.3);
+    % C side
+    \draw[->, thick] (0.75,2.45) -- node[above right] {$\Phi_{\mathcal{C}}$} (2.95,0.4);
+    \draw[->, thick, gray] (2.6,0.25) -- node[below left] {$\Phi_{\mathcal{C}}^{-1}$} (0.4,2.3);
+    % change of basis
+    \draw[->, very thick, defcolor] (-2.7,-0.12) -- node[below] {$f$} (2.7,-0.12);
+    \draw[->, thick, defcolor!60] (2.7,0.12) -- node[above] {$f^{-1}$} (-2.7,0.12);
+  \end{tikzpicture}
+  \caption{Two bases of the same space $V$ give two coordinate copies of
+  $\F^n$. The change of basis $f = \Phi_{\mathcal{C}} \circ
+  \Phi_{\mathcal{B}}^{-1}$ goes from the left copy to the right one through
+  $V$.}
+  \label{fig:change-basis}
+\end{figure}
+
+\begin{definition}[Change of basis]
+  \label{def:change-basis}
+  The map
+  \[
+    f \coloneqq \Phi_{\mathcal{C}} \circ \Phi_{\mathcal{B}}^{-1}\colon
+    \F^n \to \F^n
+  \]
+  is called the \emph{change of basis} (or \emph{coordinate change}) from
+  $\mathcal{B}$ to $\mathcal{C}$.
+\end{definition}
+
+In words: $f$ takes a list of $\mathcal{B}$-coordinates, rebuilds the vector
+they describe, and reads off its $\mathcal{C}$-coordinates. To show that $f$
+is linear we need two general facts about linear maps.
+
+\begin{lemma}
+  \label{lem:compose-inverse}
+  Let $U$, $V$, $W$ be $\F$-vector spaces.
+  \begin{enumerate}[label=(\alph*)]
+    \item If $g\colon U \to V$ and $h\colon V \to W$ are linear, then
+          $h \circ g\colon U \to W$ is linear.
+    \item If $g\colon V \to W$ is an isomorphism, then its inverse
+          $g^{-1}\colon W \to V$ is linear, hence again an isomorphism.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (a) For $u, u' \in U$ and $\lambda \in \F$, applying \eqref{lin:add} first
+  for $g$ and then for $h$,
+  \[
+    (h \circ g)(u + u') = h\bigl(g(u) + g(u')\bigr)
+    = h(g(u)) + h(g(u')),
+  \]
+  and likewise $(h \circ g)(\lambda u) = h(\lambda\, g(u)) = \lambda\,
+  h(g(u))$ by \eqref{lin:hom}.
+
+  (b) Let $w, w' \in W$ and put $v \coloneqq g^{-1}(w)$,
+  $v' \coloneqq g^{-1}(w')$. By linearity of $g$,
+  $g(v + v') = g(v) + g(v') = w + w'$, so applying $g^{-1}$ gives
+  $g^{-1}(w + w') = v + v' = g^{-1}(w) + g^{-1}(w')$. Similarly
+  $g(\lambda v) = \lambda w$ gives $g^{-1}(\lambda w) = \lambda\, g^{-1}(w)$.
+  The inverse of a bijection is a bijection.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:change-basis}
+  The change of basis $f = \Phi_{\mathcal{C}} \circ \Phi_{\mathcal{B}}^{-1}$
+  has the following properties.
+  \begin{enumerate}[label=(\alph*)]
+    \item $f$ is linear and bijective, i.e.\ an isomorphism
+          $\F^n \to \F^n$, with inverse
+          $f^{-1} = \Phi_{\mathcal{B}} \circ \Phi_{\mathcal{C}}^{-1}$, the
+          change of basis from $\mathcal{C}$ to $\mathcal{B}$.
+    \item $f$ translates coordinates: $f\bigl([v]_{\mathcal{B}}\bigr) =
+          [v]_{\mathcal{C}}$ for every $v \in V$.
+    \item $f$ is determined by where it sends the standard basis:
+          $f(e_i) = [b_i]_{\mathcal{C}}$, the $\mathcal{C}$-coordinates of
+          the $i$-th old basis vector.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (a) $\Phi_{\mathcal{C}}$ is linear by \cref{thm:basis-iso}, and
+  $\Phi_{\mathcal{B}}^{-1}$ is linear by \cref{lem:compose-inverse}(b).
+  Hence $f$ is linear by \cref{lem:compose-inverse}(a). A composition of bijections is a
+  bijection, and
+  \[
+    (\Phi_{\mathcal{B}} \circ \Phi_{\mathcal{C}}^{-1}) \circ
+    (\Phi_{\mathcal{C}} \circ \Phi_{\mathcal{B}}^{-1})
+    = \Phi_{\mathcal{B}} \circ \id_V \circ \Phi_{\mathcal{B}}^{-1}
+    = \id_{\F^n},
+  \]
+  and likewise in the other order.
+
+  (b) $f([v]_{\mathcal{B}}) = \Phi_{\mathcal{C}}\bigl(\Phi_{\mathcal{B}}^{-1}
+  (\Phi_{\mathcal{B}}(v))\bigr) = \Phi_{\mathcal{C}}(v) = [v]_{\mathcal{C}}$.
+
+  (c) By \cref{thm:basis-iso}, $\Phi_{\mathcal{B}}^{-1}(e_i) = b_i$, so
+  $f(e_i) = \Phi_{\mathcal{C}}(b_i) = [b_i]_{\mathcal{C}}$. Since $f$ is
+  linear, for any $x = \sum_i x_i e_i$
+  \[
+    f(x) = x_1\, [b_1]_{\mathcal{C}} + \dots + x_n\, [b_n]_{\mathcal{C}},
+  \]
+  so these $n$ columns determine $f$ completely.
+\end{proof}
+
+\begin{remark}
+  \label{rem:change-basis}
+  The vector $v$ itself never changes; only its description does. The
+  change of basis is a map between two \emph{descriptions}, and the
+  diagram says that going around it either way gives the same result:
+  $\Phi_{\mathcal{C}} = f \circ \Phi_{\mathcal{B}}$. In
+  \cref{ex:coords-r2}, the change of basis from $\mathcal{E}$ to
+  $\mathcal{B}$ sends the standard coordinates $(3, 1)$ of $v$ to its
+  $\mathcal{B}$-coordinates $(2, 1)$; in
+  \cref{ex:coords-poly-order,ex:coords-lagrange}, the change of basis from
+  $\mathcal{M}$ to $\mathcal{L}$ converts the coefficients $(2, -3, 1)$ of
+  a quadratic into its samples $(2, 0, 0)$.
+  Part (c) of \cref{thm:change-basis} says that $f$ is encoded by the $n$
+  columns $[b_1]_{\mathcal{C}}, \dots, [b_n]_{\mathcal{C}}$: placed side by
+  side, they form the \emph{transformation matrix} of the next subsection.
+  The DFT will be exactly such a change of basis, from samples to Fourier
+  coordinates.
+\end{remark}
+
 Exercises for this section: exercise sheet, Section~2.
 
 % ===========================================================================
