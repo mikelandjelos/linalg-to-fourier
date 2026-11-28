@@ -94,6 +94,8 @@ Sections follow the lecture notes. References of the form
 \section{Vector Spaces and Geometry}
 % ===========================================================================
 
+\subsection{Subspaces, span and linear independence}
+
 \begin{exercise}[Polynomials of degree at most two]
   \label{exc:poly2}
   Let $\Poly_2(\R) \coloneqq \{ p \in \Poly(\R) \mid
@@ -164,22 +166,7 @@ Sections follow the lecture notes. References of the form
   \end{enumerate}
 \end{solution}
 
-\begin{exercise}[Another basis of $\Poly_2(\R)$]
-  Show that $\mathcal{B}' = (1 + x,\ 1 - x,\ x^2)$ is a basis of
-  $\Poly_2(\R)$, and find the coordinates of $p(x) = 3 + 2x + x^2$ with
-  respect to $\mathcal{B}'$.
-\end{exercise}
-
-\begin{solution}
-  Writing $a(1 + x) + b(1 - x) + c x^2 = (a + b) + (a - b)x + c x^2$ and
-  comparing with $a_0 + a_1 x + a_2 x^2$ gives the system $a + b = a_0$,
-  $a - b = a_1$, $c = a_2$, with the unique solution
-  $a = \tfrac12(a_0 + a_1)$, $b = \tfrac12(a_0 - a_1)$, $c = a_2$. Existence
-  for every $p$ means $\mathcal{B}'$ spans; uniqueness (in particular for
-  $p = \zv$) means it is independent (Notes,
-  Proposition~\ref{N-prop:unique-rep}). For $p = 3 + 2x + x^2$:
-  $[p]_{\mathcal{B}'} = \bigl(\tfrac52, \tfrac12, 1\bigr)$.
-\end{solution}
+\subsection{Bases and dimension}
 
 \begin{exercise}[A subspace defined by a condition]
   Let $U \coloneqq \{ p \in \Poly_2(\R) \mid p(1) = 0 \}$.
@@ -227,9 +214,9 @@ Sections follow the lecture notes. References of the form
   $\Fun(\R)$.
   \begin{enumerate}
     \item Show that $(\cos \wo t,\ \sin \wo t)$ is linearly independent.
-    \item Show that every shifted cosine $t \mapsto A\cos(\wo t + \varphi)$
-          ($A, \varphi \in \R$) lies in $W \coloneqq
-          \spn(\cos \wo t, \sin \wo t)$, and find its coordinates.
+    \item Let $W \coloneqq \spn(\cos \wo t, \sin \wo t)$. Show that every
+          shifted cosine $t \mapsto A\cos(\wo t + \varphi)$, with
+          $A, \varphi \in \R$, lies in $W$, and find its coordinates.
   \end{enumerate}
 \end{exercise}
 
@@ -247,6 +234,26 @@ Sections follow the lecture notes. References of the form
           amplitude and phase. Time shifts stay inside $W$, a first hint of
           why harmonics suit LTI systems.
   \end{enumerate}
+\end{solution}
+
+\subsection{Coordinates and the basis isomorphism}
+
+\begin{exercise}[Another basis of $\Poly_2(\R)$]
+  \label{exc:basis-p2}
+  Show that $\mathcal{B}' = (1 + x,\ 1 - x,\ x^2)$ is a basis of
+  $\Poly_2(\R)$, and find the coordinates of $p(x) = 3 + 2x + x^2$ with
+  respect to $\mathcal{B}'$.
+\end{exercise}
+
+\begin{solution}
+  Writing $a(1 + x) + b(1 - x) + c x^2 = (a + b) + (a - b)x + c x^2$ and
+  comparing with $a_0 + a_1 x + a_2 x^2$ gives the system $a + b = a_0$,
+  $a - b = a_1$, $c = a_2$, with the unique solution
+  $a = \tfrac12(a_0 + a_1)$, $b = \tfrac12(a_0 - a_1)$, $c = a_2$. Existence
+  for every $p$ means $\mathcal{B}'$ spans; uniqueness (in particular for
+  $p = \zv$) means it is independent (Notes,
+  Proposition~\ref{N-prop:unique-rep}). For $p = 3 + 2x + x^2$:
+  $[p]_{\mathcal{B}'} = \bigl(\tfrac52, \tfrac12, 1\bigr)$.
 \end{solution}
 
 \begin{exercise}[Linearity of $\Phi_{\mathcal{B}}$ in numbers]
@@ -270,45 +277,6 @@ Sections follow the lecture notes. References of the form
   = 3\, \Phi_{\mathcal{M}}(p)$.
   Adding polynomials adds their coefficient columns, and scaling a
   polynomial scales its column.
-\end{solution}
-
-\begin{exercise}[Coordinates as Taylor coefficients]
-  \label{exc:taylor-basis}
-  Let $\mathcal{B} = (b_0, b_1, b_2) = \bigl(1,\ x - 1,\ (x - 1)^2\bigr)$
-  in $\Poly_2(\R)$.
-  \begin{enumerate}
-    \item Show that $\mathcal{B}$ is a basis of $\Poly_2(\R)$.
-    \item Find $[p]_{\mathcal{B}}$ for $p(x) = 2 - 3x + x^2$.
-    \item Show that for every $p \in \Poly_2(\R)$
-          \[
-            [p]_{\mathcal{B}} =
-            \begin{pmatrix} p(1) \\ p'(1) \\ \tfrac12 p''(1) \end{pmatrix}.
-          \]
-  \end{enumerate}
-\end{exercise}
-
-\begin{solution}
-  \begin{enumerate}
-    \item \emph{Spans:} $1 = b_0$, \ $x = b_1 + b_0$, \
-          $x^2 = \bigl((x - 1) + 1\bigr)^2 = b_2 + 2b_1 + b_0$, so
-          $\spn(\mathcal{B})$ contains the monomial basis and hence
-          (\notesref{Proposition}{prop:span-subspace}) all of
-          $\Poly_2(\R)$.
-          \emph{Independent:} if $\lambda_0 + \lambda_1 (x - 1) +
-          \lambda_2 (x - 1)^2 = 0$ for all $x$, the coefficient of $x^2$
-          gives $\lambda_2 = 0$, then $x = 1$ gives $\lambda_0 = 0$, and
-          finally $\lambda_1 = 0$.
-    \item $p(x) = (x - 1)(x - 2) = (x - 1)\bigl((x - 1) - 1\bigr)
-          = (x - 1)^2 - (x - 1)$, so $[p]_{\mathcal{B}} =
-          (0, -1, 1)^{\mathsf{T}}$. In the monomial basis the same $p$ has
-          coordinates $(2, -3, 1)$.
-    \item Write $p(x) = \alpha_0 + \alpha_1 (x - 1) + \alpha_2 (x - 1)^2$.
-          Then $p(1) = \alpha_0$, \ $p'(x) = \alpha_1 + 2\alpha_2 (x - 1)$
-          gives $p'(1) = \alpha_1$, and $p''(x) = 2\alpha_2$. For
-          $p(x) = 2 - 3x + x^2$: $p(1) = 0$, $p'(1) = -1$,
-          $\tfrac12 p''(1) = 1$, as in (b). The coordinates in this basis
-          describe $p$ \emph{locally around} $x = 1$.
-  \end{enumerate}
 \end{solution}
 
 \begin{exercise}[Matrices as columns: vectorization]
@@ -372,6 +340,39 @@ Sections follow the lecture notes. References of the form
           is exactly the basis isomorphism $\Phi_{\mathcal{L}}$ for the
           Lagrange basis, hence an isomorphism. (Any third node different
           from $0$ and $1$ works, with the Lagrange basis for those nodes.)
+  \end{enumerate}
+\end{solution}
+
+\begin{exercise}[Coordinates as Taylor coefficients]
+  \label{exc:taylor-basis}
+  Let $a \in \R$ and $\mathcal{D}_a = \bigl(1,\ x - a,\ (x - a)^2\bigr)$.
+  For $a = 1$, \notesref{Example}{ex:tm-taylor} shows that $\mathcal{D}_1$
+  is a basis of $\Poly_2(\R)$; the same argument works for every $a$.
+  \begin{enumerate}
+    \item Show that for every $p \in \Poly_2(\R)$
+          \[
+            [p]_{\mathcal{D}_a} =
+            \begin{pmatrix} p(a) \\ p'(a) \\ \tfrac12 p''(a) \end{pmatrix}.
+          \]
+    \item Check the formula against $[p]_{\mathcal{D}_1} = (0, -1, 1)^{\mathsf{T}}$
+          for $p(x) = 2 - 3x + x^2$, found in \notesref{Example}{ex:tm-taylor}.
+    \item Compute $[p]_{\mathcal{D}_0}$ for the same $p$. Which familiar
+          coordinate vector is it, and why?
+  \end{enumerate}
+\end{exercise}
+
+\begin{solution}
+  \begin{enumerate}
+    \item Write $p(x) = \alpha_0 + \alpha_1 (x - a) + \alpha_2 (x - a)^2$.
+          Then $p(a) = \alpha_0$, \ $p'(x) = \alpha_1 + 2\alpha_2 (x - a)$
+          gives $p'(a) = \alpha_1$, and $p''(x) = 2\alpha_2$.
+    \item $p(1) = 0$, $p'(x) = -3 + 2x$ gives $p'(1) = -1$, and
+          $\tfrac12 p''(1) = 1$.
+    \item $(p(0), p'(0), \tfrac12 p''(0)) = (2, -3, 1)$: the monomial
+          coordinates, because $\mathcal{D}_0 = (1, x, x^2) = \mathcal{M}$.
+          The coordinates in $\mathcal{D}_a$ describe $p$ \emph{locally
+          around} $x = a$; changing $a$ is a change of basis, with a
+          triangular transformation matrix.
   \end{enumerate}
 \end{solution}
 
