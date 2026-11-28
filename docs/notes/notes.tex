@@ -1581,6 +1581,170 @@ is linear we need two general facts about linear maps.
   coordinates.
 \end{remark}
 
+\subsection{The transformation matrix}
+\label{sec:transformation-matrix}
+
+The change of basis $f = \Phi_{\mathcal{C}} \circ \Phi_{\mathcal{B}}^{-1}$
+was defined abstractly, through the detour over $V$. We now make it
+concrete: $f$ is multiplication by a matrix, and the matrix can be written
+down from the two bases \citep[Part~7]{tbsom_ala}.
+
+\paragraph{What does $f$ do to $e_1$?}
+Put the first canonical unit vector into $f$. By \cref{thm:basis-iso},
+$\Phi_{\mathcal{B}}^{-1}(e_1) = b_1$, so
+\[
+  f(e_1) = \Phi_{\mathcal{C}}\bigl(\underbrace{\Phi_{\mathcal{B}}^{-1}(e_1)}_{=\,b_1}\bigr)
+         = \Phi_{\mathcal{C}}(b_1) = [b_1]_{\mathcal{C}},
+\]
+and in the same way $f(e_i) = \Phi_{\mathcal{C}}(b_i)$ for every $i$
+(\cref{thm:change-basis}(c)). Since $f$ is linear, its value at an arbitrary
+$x = x_1 e_1 + \dots + x_n e_n$ follows:
+\begin{equation}
+  \label{eq:f-columns}
+  f(x) = x_1\, \Phi_{\mathcal{C}}(b_1) + x_2\, \Phi_{\mathcal{C}}(b_2)
+         + \dots + x_n\, \Phi_{\mathcal{C}}(b_n).
+\end{equation}
+So $f$ is a linear combination of $n$ fixed columns with the entries of $x$
+as weights. This is exactly what a matrix does to a vector.
+
+\begin{definition}[Matrix--vector product]
+  \label{def:matvec}
+  Let $A \in \F^{m \times n}$ have the columns $a_1, \dots, a_n \in \F^m$,
+  written $A = \bigl(a_1 \mid a_2 \mid \dots \mid a_n\bigr)$. For
+  $x \in \F^n$,
+  \[
+    A x \coloneqq x_1 a_1 + x_2 a_2 + \dots + x_n a_n \in \F^m,
+    \qquad\text{entrywise}\quad
+    (Ax)_i = \sum_{j=1}^{n} a_{ij} x_j .
+  \]
+\end{definition}
+
+The \emph{column view} $Ax = \sum_j x_j a_j$ is the one we need: $Ae_j = a_j$,
+i.e.\ the $j$-th column of $A$ is where $A$ sends $e_j$. The map
+$x \mapsto Ax$ is linear, since
+$A(x + y) = \sum_j (x_j + y_j) a_j = Ax + Ay$ and
+$A(\lambda x) = \lambda Ax$.
+
+\begin{definition}[Transformation matrix]
+  \label{def:transformation-matrix}
+  The matrix whose $i$-th column is the $\mathcal{C}$-coordinate vector of
+  the $i$-th vector of $\mathcal{B}$,
+  \[
+    T_{\mathcal{C} \leftarrow \mathcal{B}} \coloneqq
+    \begin{pmatrix}
+      \vert & \vert & & \vert \\
+      \Phi_{\mathcal{C}}(b_1) & \Phi_{\mathcal{C}}(b_2) & \cdots & \Phi_{\mathcal{C}}(b_n) \\
+      \vert & \vert & & \vert
+    \end{pmatrix}
+    \in \F^{n \times n},
+  \]
+  is called the \emph{transformation matrix} (or \emph{transition matrix})
+  from $\mathcal{B}$ to $\mathcal{C}$.
+\end{definition}
+
+The subscript is read from right to left, like the matrix product itself:
+$T_{\mathcal{C} \leftarrow \mathcal{B}}$ takes $\mathcal{B}$-coordinates
+as input and returns $\mathcal{C}$-coordinates.
+To build it, express each old basis vector $b_i$ in the new basis
+$\mathcal{C}$ and write the coefficients into column $i$.
+
+\begin{theorem}
+  \label{thm:transformation-matrix}
+  For all $x \in \F^n$ and all $v \in V$,
+  \[
+    f(x) = T_{\mathcal{C} \leftarrow \mathcal{B}}\, x,
+    \qquad\text{in particular}\qquad
+    \boxed{\;[v]_{\mathcal{C}} = T_{\mathcal{C} \leftarrow \mathcal{B}}\, [v]_{\mathcal{B}}\;}
+  \]
+\end{theorem}
+
+\begin{proof}
+  The first identity is \eqref{eq:f-columns} together with
+  \cref{def:matvec}: both sides are $\sum_i x_i \Phi_{\mathcal{C}}(b_i)$.
+  The second follows by taking $x = [v]_{\mathcal{B}}$ and using
+  $f([v]_{\mathcal{B}}) = [v]_{\mathcal{C}}$ (\cref{thm:change-basis}(b)).
+\end{proof}
+
+\Cref{fig:transformation-matrix} summarises the situation. A vector
+$v \in V$ has two coordinate vectors, one per basis, and the change of basis
+between them is now a single matrix multiplication.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small]
+    \node[defcolor] (v) at (0,2.2) {$v \in V$};
+    \node (b) at (-3.6,0) {$\Phi_{\mathcal{B}}(v) = [v]_{\mathcal{B}}$};
+    \node (c) at (3.6,0) {$\Phi_{\mathcal{C}}(v) = [v]_{\mathcal{C}}$};
+    \draw[->, thick] (v) -- node[above left] {$\Phi_{\mathcal{B}}$} (b);
+    \draw[->, thick] (v) -- node[above right] {$\Phi_{\mathcal{C}}$} (c);
+    \draw[->, very thick, defcolor] (b) -- node[above] {$f$} (c);
+    \node[draw=defcolor, thick, rounded corners=2pt, inner sep=5pt] at (3.6,-1.1)
+      {$[v]_{\mathcal{C}} = T_{\mathcal{C} \leftarrow \mathcal{B}}\, [v]_{\mathcal{B}}$};
+  \end{tikzpicture}
+  \caption{Both basis isomorphisms describe the same $v$. The change of
+  basis $f$ between the two descriptions is multiplication by
+  $T_{\mathcal{C} \leftarrow \mathcal{B}}$.}
+  \label{fig:transformation-matrix}
+\end{figure}
+
+Going back from $\mathcal{C}$ to $\mathcal{B}$ is the change of basis
+$f^{-1} = \Phi_{\mathcal{B}} \circ \Phi_{\mathcal{C}}^{-1}$, which by the
+same reasoning (with the roles of $\mathcal{B}$ and $\mathcal{C}$ swapped)
+is multiplication by $T_{\mathcal{B} \leftarrow \mathcal{C}}$, the matrix
+with columns $\Phi_{\mathcal{B}}(c_1), \dots, \Phi_{\mathcal{B}}(c_n)$. To
+compare the two matrices we need the product of matrices. For
+$A \in \F^{m \times k}$ and $M = (\mu_1 \mid \dots \mid \mu_n) \in
+\F^{k \times n}$ the product is the matrix
+$AM \coloneqq (A\mu_1 \mid \dots \mid A\mu_n) \in \F^{m \times n}$, i.e.\
+$(AM)_{ij} = \sum_l a_{il} m_{lj}$. It is built so that
+$(AM)x = A(Mx)$: by linearity of $x \mapsto Ax$,
+$A(Mx) = A\bigl(\sum_j x_j \mu_j\bigr) = \sum_j x_j A\mu_j = (AM)x$.
+Multiplying matrices therefore corresponds to composing the maps.
+$I_n = (e_1 \mid \dots \mid e_n)$ denotes the identity matrix, with
+$I_n x = x$.
+
+\begin{corollary}
+  \label{cor:transformation-inverse}
+  $T_{\mathcal{C} \leftarrow \mathcal{B}}$ is invertible, and
+  \[
+    \bigl(T_{\mathcal{C} \leftarrow \mathcal{B}}\bigr)^{-1}
+    = T_{\mathcal{B} \leftarrow \mathcal{C}} .
+  \]
+\end{corollary}
+
+\begin{proof}
+  For every $x \in \F^n$,
+  $(T_{\mathcal{B} \leftarrow \mathcal{C}} T_{\mathcal{C} \leftarrow \mathcal{B}})\, x
+  = T_{\mathcal{B} \leftarrow \mathcal{C}}\bigl(T_{\mathcal{C} \leftarrow \mathcal{B}} x\bigr)
+  = f^{-1}(f(x)) = x$. Applied to $x = e_j$ this says that the $j$-th
+  column of $T_{\mathcal{B} \leftarrow \mathcal{C}} T_{\mathcal{C}
+  \leftarrow \mathcal{B}}$ is $e_j$, so the product is $I_n$. In the
+  same way $f(f^{-1}(x)) = x$ gives
+  $T_{\mathcal{C} \leftarrow \mathcal{B}} T_{\mathcal{B} \leftarrow
+  \mathcal{C}} = I_n$.
+\end{proof}
+
+\begin{remark}
+  \label{rem:transformation-matrix}
+  Two consequences are worth keeping in mind.
+  \begin{enumerate}[label=(\roman*)]
+    \item \emph{Which direction is easy.} The columns of
+          $T_{\mathcal{C} \leftarrow \mathcal{B}}$ require writing each
+          $b_i$ in terms of $\mathcal{C}$, which in general means solving a
+          linear system. If $\mathcal{C} = \mathcal{E}$ is the standard
+          basis of $V = \F^n$, nothing needs to be solved:
+          $\Phi_{\mathcal{E}}(b_i) = b_i$, so
+          $T_{\mathcal{E} \leftarrow \mathcal{B}} =
+          (b_1 \mid \dots \mid b_n)$ simply lists the basis vectors as
+          columns. The other direction,
+          $T_{\mathcal{B} \leftarrow \mathcal{E}} =
+          (b_1 \mid \dots \mid b_n)^{-1}$, requires an inversion.
+    \item \emph{Outlook.} For an \emph{orthonormal} basis the inverse will turn out to be just the
+          conjugate transpose, so coordinates come from inner products.
+          This is the reason Fourier coefficients have a closed formula.
+  \end{enumerate}
+\end{remark}
+
 Exercises for this section: exercise sheet, Section~2.
 
 % ===========================================================================
