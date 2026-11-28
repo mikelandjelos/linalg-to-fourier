@@ -1745,6 +1745,147 @@ $I_n x = x$.
   \end{enumerate}
 \end{remark}
 
+The three examples below revisit the bases of \cref{sec:coordinates}. Each
+time we build $T_{\mathcal{C} \leftarrow \mathcal{B}}$ column by column, check
+it on a vector, and compare the two directions.
+
+\begin{example}[Two bases of $\R^2$]
+  \label{ex:tm-r2}
+  Take the standard basis $\mathcal{E}$ and $\mathcal{B} = (b_1, b_2)$ with
+  $b_1 = (1, 1)^{\mathsf{T}}$, $b_2 = (1, -1)^{\mathsf{T}}$ from
+  \cref{ex:coords-r2}.
+
+  \emph{From $\mathcal{B}$ to $\mathcal{E}$.} The columns are
+  $\Phi_{\mathcal{E}}(b_i) = b_i$, so, as in
+  \cref{rem:transformation-matrix}(i),
+  \[
+    T_{\mathcal{E} \leftarrow \mathcal{B}} =
+    \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+  \]
+  \emph{From $\mathcal{E}$ to $\mathcal{B}$.} The columns are the
+  $\mathcal{B}$-coordinates of $e_1$ and $e_2$. By the formula in
+  \cref{ex:coords-r2}, $[x]_{\mathcal{B}} = \bigl(\tfrac{x_1 + x_2}{2},
+  \tfrac{x_1 - x_2}{2}\bigr)^{\mathsf{T}}$, so
+  $[e_1]_{\mathcal{B}} = (\tfrac12, \tfrac12)^{\mathsf{T}}$,
+  $[e_2]_{\mathcal{B}} = (\tfrac12, -\tfrac12)^{\mathsf{T}}$ and
+  \[
+    T_{\mathcal{B} \leftarrow \mathcal{E}} =
+    \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.
+  \]
+  \emph{Check.} For $v = (3, 1)^{\mathsf{T}}$,
+  \[
+    T_{\mathcal{B} \leftarrow \mathcal{E}}\, [v]_{\mathcal{E}}
+    = \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+      \begin{pmatrix} 3 \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 2 \\ 1 \end{pmatrix} = [v]_{\mathcal{B}},
+    \qquad
+    T_{\mathcal{E} \leftarrow \mathcal{B}}\, [v]_{\mathcal{B}}
+    = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+      \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 3 \\ 1 \end{pmatrix} = [v]_{\mathcal{E}}.
+  \]
+  The product of the two matrices is
+  $\tfrac12 \bigl(\begin{smallmatrix} 2 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)
+  = I_2$, as \cref{cor:transformation-inverse} predicts. Here the inverse
+  is just half of the matrix itself, because $b_1$ and $b_2$ are
+  orthogonal and of equal length $\sqrt2$ (and the matrix is symmetric);
+  this is the first glimpse of \cref{rem:transformation-matrix}(ii).
+\end{example}
+
+\begin{example}[From coefficients to samples, and back]
+  \label{ex:tm-lagrange}
+  In $\Poly_2(\R)$ take the monomial basis $\mathcal{M} = (1, x, x^2)$ and
+  the Lagrange basis $\mathcal{L} = (\ell_0, \ell_1, \ell_2)$ for the nodes
+  $0, 1, 2$ from \cref{ex:coords-lagrange}.
+
+  \emph{From $\mathcal{M}$ to $\mathcal{L}$.} The $\mathcal{L}$-coordinates
+  of a polynomial are its samples at $0, 1, 2$, so column $j$ consists of
+  the samples of the monomial $x^j$:
+  \[
+    T_{\mathcal{L} \leftarrow \mathcal{M}} =
+    \begin{pmatrix}
+      [1]_{\mathcal{L}} & [x]_{\mathcal{L}} & [x^2]_{\mathcal{L}}
+    \end{pmatrix}
+    = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{pmatrix}.
+  \]
+  Row $k$ is $(1, k, k^2)$: multiplying it by a coefficient vector
+  evaluates the polynomial at $x = k$. This is the \emph{Vandermonde
+  matrix} of the nodes. For $p(x) = 2 - 3x + x^2$,
+  \[
+    T_{\mathcal{L} \leftarrow \mathcal{M}}
+    \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 2 \\ 2 - 3 + 1 \\ 2 - 6 + 4 \end{pmatrix}
+    = \begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix} = [p]_{\mathcal{L}},
+  \]
+  the samples found in \cref{ex:coords-lagrange}.
+
+  \emph{From $\mathcal{L}$ to $\mathcal{M}$.} Column $k$ holds the monomial
+  coefficients of $\ell_k$. Expanding
+  $\ell_0 = 1 - \tfrac32 x + \tfrac12 x^2$, $\ell_1 = 2x - x^2$,
+  $\ell_2 = -\tfrac12 x + \tfrac12 x^2$ gives
+  \[
+    T_{\mathcal{M} \leftarrow \mathcal{L}} =
+    \begin{pmatrix}
+      1 & 0 & 0 \\ -\tfrac32 & 2 & -\tfrac12 \\ \tfrac12 & -1 & \tfrac12
+    \end{pmatrix},
+    \qquad
+    T_{\mathcal{M} \leftarrow \mathcal{L}}
+    \begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix}
+    = \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}.
+  \]
+  Multiplying out confirms
+  $T_{\mathcal{L} \leftarrow \mathcal{M}} T_{\mathcal{M} \leftarrow
+  \mathcal{L}} = I_3$.
+
+  So \emph{sampling} (coefficients $\to$ samples) and \emph{interpolation}
+  (samples $\to$ coefficients) are mutually inverse changes of basis, each
+  a single matrix multiplication. The DFT will have exactly this shape, with
+  samples on one side and Fourier coefficients on the other, and with a
+  matrix whose inverse is known in closed form.
+\end{example}
+
+\begin{example}[Taylor basis: a triangular transformation matrix]
+  \label{ex:tm-taylor}
+  In $\Poly_2(\R)$ let $\mathcal{D} = \bigl(1,\ x - 1,\ (x - 1)^2\bigr)$,
+  the powers of $x - 1$.
+
+  \emph{From $\mathcal{D}$ to $\mathcal{M}$.} Expanding each element of
+  $\mathcal{D}$ in monomials, $x - 1 = -1 + x$ and
+  $(x - 1)^2 = 1 - 2x + x^2$, so
+  \[
+    T_{\mathcal{M} \leftarrow \mathcal{D}} =
+    \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}.
+  \]
+  \emph{From $\mathcal{M}$ to $\mathcal{D}$.} Now the monomials must be
+  written in powers of $x - 1$, using $x = 1 + (x - 1)$:
+  \[
+    1 = 1, \qquad x = 1 + (x - 1), \qquad
+    x^2 = \bigl(1 + (x - 1)\bigr)^2 = 1 + 2(x - 1) + (x - 1)^2,
+  \]
+  so
+  \[
+    T_{\mathcal{D} \leftarrow \mathcal{M}} =
+    \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}.
+  \]
+  These expansions also show that $\mathcal{D}$ is a basis: the span of
+  $\mathcal{D}$ contains $1$, $x$, $x^2$ and hence all of $\Poly_2(\R)$;
+  and if $\lambda_0 + \lambda_1 (x - 1) + \lambda_2 (x - 1)^2 = 0$ for all
+  $x$, the coefficient of $x^2$ gives $\lambda_2 = 0$, then $x = 1$ gives
+  $\lambda_0 = 0$, and so $\lambda_1 = 0$.
+
+  \emph{Check.} For $p(x) = 2 - 3x + x^2$,
+  \[
+    [p]_{\mathcal{D}} = T_{\mathcal{D} \leftarrow \mathcal{M}}
+    \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 0 \\ -1 \\ 1 \end{pmatrix},
+  \]
+  i.e.\ $p = -(x - 1) + (x - 1)^2$, which is $(x - 1)(x - 2)$ indeed.
+  Both matrices are upper triangular with ones on the diagonal: shifting
+  the expansion point only mixes each power with the lower ones. In this
+  example the expansion into monomials is the easy direction, and the one
+  that needs work is re-expanding around the new point.
+\end{example}
+
 Exercises for this section: exercise sheet, Section~2.
 
 % ===========================================================================
