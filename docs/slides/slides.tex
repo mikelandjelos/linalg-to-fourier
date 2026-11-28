@@ -597,6 +597,55 @@
         a well-chosen basis.}
 \end{frame}
 
+\begin{frame}{Change of basis}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[>=Stealth, font=\small, scale=0.8]
+        \node[circle, draw=green!45!black, thick, fill=green!45!black!6,
+              minimum size=0.9cm] at (0,3) {$V$};
+        \node[blue!55!black] at (-3.3,0) {$\F^n$};
+        \node[blue!55!black] at (3.3,0) {$\F^n$};
+        \node[gray, font=\scriptsize] at (-3.3,-0.55) {in $\mathcal{B}$};
+        \node[gray, font=\scriptsize] at (3.3,-0.55) {in $\mathcal{C}$};
+        \draw[->, thick] (-0.75,2.45) -- node[above left] {$\Phi_{\mathcal{B}}$} (-2.95,0.4);
+        \draw[->, thick, gray] (-2.6,0.25) -- node[pos=0.35, below right] {$\Phi_{\mathcal{B}}^{-1}$} (-0.4,2.3);
+        \draw[->, thick] (0.75,2.45) -- node[above right] {$\Phi_{\mathcal{C}}$} (2.95,0.4);
+        \draw[->, thick, gray] (2.6,0.25) -- node[pos=0.35, below left] {$\Phi_{\mathcal{C}}^{-1}$} (0.4,2.3);
+        \draw[->, very thick, green!45!black] (-2.7,-0.12) -- node[below] {$f$} (2.7,-0.12);
+        \draw[->, thick, green!45!black!60] (2.7,0.12) -- node[above] {$f^{-1}$} (-2.7,0.12);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{definition}[Change of basis]
+        $\mathcal{B}$, $\mathcal{C}$ ordered bases of $V$:\\[0.2em]
+        \centering
+        $f \coloneqq \Phi_{\mathcal{C}} \circ \Phi_{\mathcal{B}}^{-1}\colon
+        \F^n \to \F^n$
+      \end{definition}
+      \pause
+      \begin{theorem}
+        \begin{itemize}
+          \item $f$ is \alert{linear}, an isomorphism; \
+                $f^{-1} = \Phi_{\mathcal{B}} \circ \Phi_{\mathcal{C}}^{-1}$
+          \item $f\bigl([v]_{\mathcal{B}}\bigr) = [v]_{\mathcal{C}}$
+          \item $f(e_i) = [b_i]_{\mathcal{C}}$
+        \end{itemize}
+      \end{theorem}
+    \end{column}
+  \end{columns}
+  \pause
+  \vspace{0.4em}
+  {\small The vector never changes, only its description. \
+  Up to $V$ with $\Phi_{\mathcal{B}}^{-1}$, down with $\Phi_{\mathcal{C}}$.}
+  \source{The Bright Side of Mathematics, \emph{Abstract Linear Algebra}, Part 7}
+
+  \note{Linearity: compositions and inverses of linear maps are linear.
+  $f(e_i) = [b_i]_{\mathcal{C}}$: these columns, side by side, will be the
+  transformation matrix. Example: $\R^2$, from $\mathcal{E}$ to
+  $\mathcal{B}$, $(3,1) \mapsto (2,1)$.}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 
