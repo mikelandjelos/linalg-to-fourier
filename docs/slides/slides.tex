@@ -714,6 +714,46 @@
   is composition, so $T_{\mathcal{B}\leftarrow\mathcal{C}} T_{\mathcal{C}\leftarrow\mathcal{B}} = I_n$.}
 \end{frame}
 
+\begin{frame}{Examples: transformation matrices}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{example}[$\R^2$: standard $\leftrightarrow$ $\mathcal{B}$]
+        $\mathcal{B} = \bigl((1,1)^{\mathsf{T}}, (1,-1)^{\mathsf{T}}\bigr)$\\[0.3em]
+        $T_{\mathcal{E} \leftarrow \mathcal{B}} =
+        \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ \ (columns $b_i$)\\[0.3em]
+        $T_{\mathcal{B} \leftarrow \mathcal{E}} =
+        \frac12 \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$\\[0.3em]
+        $T_{\mathcal{B} \leftarrow \mathcal{E}}
+        \begin{pmatrix} 3 \\ 1 \end{pmatrix}
+        = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$
+      \end{example}
+    \end{column}
+    \pause
+    \begin{column}{0.51\textwidth}
+      \begin{example}[$\Poly_2$: coefficients $\to$ samples]
+        $T_{\mathcal{L} \leftarrow \mathcal{M}} =
+        \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{pmatrix}$
+        \ (Vandermonde)\\[0.3em]
+        $\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{pmatrix}
+        \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}
+        = \begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix}$
+      \end{example}
+    \end{column}
+  \end{columns}
+  \pause
+  \vspace{0.1em}
+  \begin{center}
+    sampling $\;\rightleftarrows\;$ interpolation: \
+    $T_{\mathcal{M} \leftarrow \mathcal{L}} = T_{\mathcal{L} \leftarrow \mathcal{M}}^{-1}$
+    \quad $\to$ \ \alert{the DFT has exactly this shape}
+  \end{center}
+
+  \note{Samples at the nodes $0, 1, 2$. Column $j$ of the Vandermonde matrix = samples of $x^j$; row $k$
+  evaluates at $x = k$. Taylor basis $(1, x-1, (x-1)^2)$: triangular
+  $T_{\mathcal{D}\leftarrow\mathcal{M}} = \bigl(\begin{smallmatrix}1&1&1\\0&1&2\\0&0&1\end{smallmatrix}\bigr)$
+  (notes). In $\R^2$ the inverse is half the matrix: orthogonal basis.}
+\end{frame}
+
 \section{Projection \& Least Squares}         % 10 min | Core
 % TODO: Q*Q = I, c = Q*x, P = QQ*
 
